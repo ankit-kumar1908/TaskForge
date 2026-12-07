@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+
+{% block title %}Create challenge · TaskForge{% endblock %}
+
+{% block crumb %}
+    <a href="{% url 'challenges:list' %}">Challenges</a>
+    <span>/</span>
+    Create
+{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <div>
+        <a class="back-link" href="{% url 'challenges:list' %}">
+            ← All challenges
+        </a>
+
+        <div class="eyebrow">
+            MAKE A LITTLE MOMENTUM
+        </div>
+
+        <h1>
+            Create a challenge<span class="heading-period">.</span>
+        </h1>
+
+        <p class="page-sub">
+            Give yourself and others a clear path to follow.
+        </p>
+    </div>
+</section>
+
+<div class="form-layout">
+
+    <!-- Challenge Form -->
+    <section class="task-panel create-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Challenge details</h3>
+                <span>Plan the routine you want to build.</span>
+            </div>
+        </div>
+
+        <form method="post" class="form-stack create-task-form">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors" role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- Challenge Title -->
+            <div class="field-full">
+                <label for="{{ form.name.id_for_label }}">
+                    Challenge title <b>*</b>
+                </label>
+
+                {{ form.name }}
+                {{ form.name.errors }}
+            </div>
+
+            <!-- Description -->
+            <div class="field-full">
+                <label for="{{ form.description.id_for_label }}">
+                    Short description
+                </label>
+
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+            <!-- Challenge Type and Difficulty -->
+            <div class="field-grid">
+
+                <div>
+                    <label for="{{ form.challenge_type.id_for_label }}">
+                        Challenge type
+                    </label>
+
+                    {{ form.challenge_type }}
+                    {{ form.challenge_type.errors }}
+                </div>
+
+                <div>
+                    <label for="{{ form.difficulty.id_for_label }}">
+                        Difficulty
+                    </label>
+
+                    {{ form.difficulty }}
+                    {{ form.difficulty.errors }}
+                </div>
+
+            </div>
+
+            <!-- Start and End Dates -->
+            <div class="field-grid">
+
+                <div>
+                    <label for="{{ form.start_date.id_for_label }}">
+                        Start date
+                    </label>
+
+                    {{ form.start_date }}
+                    {{ form.start_date.errors }}
+                </div>
+
+                <div>
+                    <label for="{{ form.end_date.id_for_label }}">
+                        End date
+                    </label>
+
+                    {{ form.end_date }}
+                    {{ form.end_date.errors }}
+                </div>
+
+            </div>
+
+            <!-- Daily Tasks -->
+            <div class="field-full">
+
+                <label for="{{ form.task_plan.id_for_label }}">
+                    Daily tasks
+                </label>
+
+                <p class="field-hint" id="task-plan-hint">
+                    {% if form.challenge_type.value == 'RECURRING' %}
+                        These tasks repeat each day.
+                    {% else %}
+                        Each line is assigned to one day, in order.
+                    {% endif %}
+                </p>
+
+                {{ form.task_plan }}
+                {{ form.task_plan.errors }}
+
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+
+                <a
+                    class="button secondary"
+                    href="{% url 'challenges:list' %}"
+                >
+                    Cancel
+                </a>
+
+                <button class="button primary" type="submit">
+                    Create challenge →
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="create-aside">
+
+        <article class="task-panel tips-panel">
+
+            <h3>Two ways to grow</h3>
+
+            <div class="type-explainer">
+
+                <span aria-hidden="true">✳</span>
+
+                <div>
+                    <strong>Daily plan</strong>
+
+                    <p>
+                        A different task is planned for each day.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="type-explainer">
+
+                <span aria-hidden="true">↻</span>
+
+                <div>
+                    <strong>Recurring</strong>
+
+                    <p>
+                        Repeat the same daily practice throughout.
+                    </p>
+                </div>
+
+            </div>
+
+        </article>
+
+        <article class="task-panel preview-panel">
+
+            <span class="eyebrow">
+                SMALL STEPS, BIG CHANGE
+            </span>
+
+            <p>
+                Show up for your goal. Invite someone to join you.
+            </p>
+
+            <span class="brand-mark" aria-hidden="true">✳</span>
+
+        </article>
+
+    </aside>
+
+</div>
+
+{% endblock %}

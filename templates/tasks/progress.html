@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block title %}Progress · TaskForge{% endblock %}
+
+{% block crumb %}Progress{% endblock %}
+
+{% block content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="page-heading">
+    <div>
+        <div class="eyebrow">CONSISTENCY OVER PERFECTION</div>
+
+        <h1>
+            Your progress<span class="heading-period">.</span>
+        </h1>
+
+        <p class="page-sub">
+            Every small step contributes to your progress.
+        </p>
+    </div>
+
+    <span class="date-pill">Last 14 days</span>
+</section>
+
+<!-- ==================== PROGRESS STATISTICS ==================== -->
+
+<section class="progress-stat-grid" aria-label="Overall progress statistics">
+
+    <!-- Tasks Completed -->
+
+    <article class="stat-card">
+        <div class="stat-caption">Tasks completed</div>
+
+        <div class="stat-main">
+            <strong>
+                {{ done|default:"0" }}
+                <i>/ {{ total|default:"0" }}</i>
+            </strong>
+
+            <span class="stat-icon success-icon" aria-hidden="true">
+                ✓
+            </span>
+        </div>
+
+        <div class="stat-foot">
+            Across all your days
+        </div>
+    </article>
+
+    <!-- Completion Rate -->
+
+    <article class="stat-card">
+        <div class="stat-caption">Completion rate</div>
+
+        <div class="stat-main">
+            <strong>{{ rate|default:"0" }}%</strong>
+
+            <span class="stat-icon violet-icon" aria-hidden="true">
+                ↗
+            </span>
+        </div>
+
+        <div class="stat-foot">
+            Your overall task completion
+        </div>
+    </article>
+
+    <!-- Tracked Days -->
+
+    <article class="stat-card">
+        <div class="stat-caption">Days tracked</div>
+
+        <div class="stat-main">
+            <strong>{{ days|length }}</strong>
+
+            <span class="stat-icon fire-icon" aria-hidden="true">
+                ✳
+            </span>
+        </div>
+
+        <div class="stat-foot">
+            Within the last 14 days
+        </div>
+    </article>
+
+</section>
+
+<!-- ==================== DAILY PROGRESS CHART ==================== -->
+
+<section
+    class="task-panel progress-chart-panel"
+    aria-labelledby="daily-progress-title"
+>
+
+    <div class="panel-heading">
+        <div>
+            <h3 id="daily-progress-title">Daily progress</h3>
+
+            <span>
+                Your last two weeks, day by day.
+            </span>
+        </div>
+
+        <span class="date-pill">
+            {{ days|length }} day{{ days|length|pluralize }}
+        </span>
+    </div>
+
+    <div class="progress-chart">
+
+        {% for day in days %}
+
+            <div
+                class="progress-day"
+                role="img"
+                aria-label="{{ day.date|date:'l, F j, Y' }}: {{ day.percent|default:'0' }} percent completed"
+                title="{{ day.date|date:'F j, Y' }}"
+            >
+
+                <span aria-hidden="true">
+                    {{ day.percent|default:"0" }}%
+                </span>
+
+                <div class="progress-day-track" aria-hidden="true">
+                    <i data-progress-height="{{ day.percent|default:'0' }}"></i>
+                </div>
+
+                <small aria-hidden="true">
+                    {{ day.date|date:"D" }}
+                </small>
+
+                <small aria-hidden="true">
+                    {{ day.date|date:"j" }}
+                </small>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <div class="empty-art" aria-hidden="true">⌁</div>
+
+                <strong>No progress data yet.</strong>
+
+                <p>
+                    Your daily task completion will appear here.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- ==================== PROGRESS NOTE ==================== -->
+
+<section class="task-panel progress-note">
+
+    <span class="brand-mark" aria-hidden="true">✳</span>
+
+    <div>
+        <strong>Keep your pace.</strong>
+
+        <p>
+            Progress is built one completed task at a time.
+            Keep going at a pace that works for you.
+        </p>
+    </div>
+
+    <a class="button primary" href="{% url 'tasks:daily' %}">
+        Back to today
+        <span aria-hidden="true">→</span>
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,291 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings · TaskForge{% endblock %}
+
+{% block crumb %}Settings{% endblock %}
+
+{% block content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="page-heading">
+    <div>
+        <div class="eyebrow">MAKE THIS SPACE YOURS</div>
+
+        <h1>
+            Settings<span class="heading-period">.</span>
+        </h1>
+
+        <p class="page-sub">
+            Manage your account and workspace preferences.
+        </p>
+    </div>
+</section>
+
+<!-- ==================== SETTINGS FORM ==================== -->
+
+<form method="post" class="settings-layout" id="settings-form">
+
+    {% csrf_token %}
+
+    <!-- ==================== MAIN SETTINGS ==================== -->
+
+    <section
+        class="task-panel settings-main"
+        aria-labelledby="account-details-title"
+    >
+
+        <!-- Non-field Errors -->
+
+        {% if account_form.non_field_errors %}
+            <div class="form-errors" role="alert">
+                {{ account_form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% if profile_form.non_field_errors %}
+            <div class="form-errors" role="alert">
+                {{ profile_form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <!-- Hidden Account Fields -->
+
+        {% for field in account_form.hidden_fields %}
+            {{ field }}
+
+            {% for error in field.errors %}
+                <small class="field-error" role="alert">
+                    {{ error }}
+                </small>
+            {% endfor %}
+        {% endfor %}
+
+        <!-- Hidden Profile Fields -->
+
+        {% for field in profile_form.hidden_fields %}
+            {{ field }}
+
+            {% for error in field.errors %}
+                <small class="field-error" role="alert">
+                    {{ error }}
+                </small>
+            {% endfor %}
+        {% endfor %}
+
+        <!-- ==================== ACCOUNT DETAILS ==================== -->
+
+        <div class="panel-heading">
+            <div>
+                <h3 id="account-details-title">Account details</h3>
+
+                <span>Update how you appear in TaskForge.</span>
+            </div>
+        </div>
+
+        <div class="settings-fields">
+
+            <!-- Full Name -->
+
+            <div class="field-full">
+
+                <label for="{{ profile_form.full_name.id_for_label }}">
+                    Full name
+                </label>
+
+                {{ profile_form.full_name }}
+                {{ profile_form.full_name.errors }}
+
+            </div>
+
+            <div class="field-grid">
+
+                <!-- Username -->
+
+                <div>
+                    <label for="{{ account_form.username.id_for_label }}">
+                        Username
+                    </label>
+
+                    {{ account_form.username }}
+                    {{ account_form.username.errors }}
+                </div>
+
+                <!-- Email Address -->
+
+                <div>
+                    <label for="{{ account_form.email.id_for_label }}">
+                        Email address
+                    </label>
+
+                    {{ account_form.email }}
+                    {{ account_form.email.errors }}
+                </div>
+
+            </div>
+
+            <!-- Biography -->
+
+            <div class="field-full">
+
+                <label for="{{ profile_form.bio.id_for_label }}">
+                    About you
+                </label>
+
+                {{ profile_form.bio }}
+
+                {% if profile_form.bio.help_text %}
+                    <small class="help-text">
+                        {{ profile_form.bio.help_text }}
+                    </small>
+                {% endif %}
+
+                {{ profile_form.bio.errors }}
+
+            </div>
+
+        </div>
+
+        <div class="settings-separator" aria-hidden="true"></div>
+
+        <!-- ==================== WORKSPACE PREFERENCES ==================== -->
+
+        <div class="panel-heading">
+            <div>
+                <h3>Workspace preferences</h3>
+                <span>Your comfort matters.</span>
+            </div>
+        </div>
+
+        <div class="settings-fields">
+
+            <div class="field-grid">
+
+                <!-- Timezone -->
+
+                <div>
+                    <label for="{{ profile_form.timezone.id_for_label }}">
+                        Timezone
+                    </label>
+
+                    {{ profile_form.timezone }}
+                    {{ profile_form.timezone.errors }}
+                </div>
+
+                <!-- Preferred Theme -->
+
+                <div>
+                    <label for="{{ profile_form.theme.id_for_label }}">
+                        Preferred theme
+                    </label>
+
+                    {{ profile_form.theme }}
+                    {{ profile_form.theme.errors }}
+                </div>
+
+            </div>
+
+            <!-- Email Notifications -->
+
+            <label
+                class="setting-toggle"
+                for="{{ profile_form.email_notifications.id_for_label }}"
+            >
+                <span>
+                    <strong>Email updates</strong>
+
+                    <small>
+                        Receive optional account and activity updates.
+                    </small>
+                </span>
+
+                {{ profile_form.email_notifications }}
+
+            </label>
+
+            {{ profile_form.email_notifications.errors }}
+
+            <!-- Productivity Tips -->
+
+            <label
+                class="setting-toggle"
+                for="{{ profile_form.productivity_tips.id_for_label }}"
+            >
+                <span>
+                    <strong>Productivity tips</strong>
+
+                    <small>
+                        Show helpful ideas in your workspace.
+                    </small>
+                </span>
+
+                {{ profile_form.productivity_tips }}
+
+            </label>
+
+            {{ profile_form.productivity_tips.errors }}
+
+        </div>
+
+        <!-- ==================== SAVE SETTINGS ==================== -->
+
+        <div class="settings-actions">
+
+            <span>
+                Save your changes to update your TaskForge profile.
+            </span>
+
+            <button
+                class="button primary"
+                id="settings-submit"
+                type="submit"
+            >
+                Save changes
+                <span aria-hidden="true">→</span>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ==================== ACCOUNT SECURITY ==================== -->
+
+    <aside
+        class="task-panel settings-aside"
+        aria-labelledby="account-security-title"
+    >
+
+        <h3 id="account-security-title">
+            Account security
+        </h3>
+
+        <p>Keep your sign-in details up to date.</p>
+
+        <a class="security-link" href="{% url 'password_change' %}">
+
+            <span aria-hidden="true">⌑</span>
+
+            <span>
+                <strong>Change password</strong>
+                <small>Update your password</small>
+            </span>
+
+            <b aria-hidden="true">→</b>
+
+        </a>
+
+        <div class="settings-tip">
+
+            <span aria-hidden="true">✦</span>
+
+            <p>
+                Use a unique password that you don't use on other sites.
+            </p>
+
+        </div>
+
+    </aside>
+
+</form>
+
+{% endblock %}

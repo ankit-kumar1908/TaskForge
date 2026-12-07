@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}Search · TaskForge{% endblock %}
+
+{% block crumb %}Search{% endblock %}
+
+{% block content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="page-heading">
+    <div>
+        <div class="eyebrow">FIND YOUR FOCUS</div>
+
+        <h1>
+            Search<span class="heading-period">.</span>
+        </h1>
+
+        <p class="page-sub">
+            {% if query %}
+                Results for “{{ query }}”
+            {% else %}
+                Search your tasks and discover challenges.
+            {% endif %}
+        </p>
+    </div>
+</section>
+
+<!-- ==================== SEARCH RESULTS ==================== -->
+
+<div class="search-results-grid">
+
+    <!-- ==================== TASK RESULTS ==================== -->
+
+    <section class="task-panel" aria-labelledby="task-results-title">
+
+        <div class="panel-heading">
+            <div>
+                <h3 id="task-results-title">Tasks</h3>
+                <span>Your personal task list</span>
+            </div>
+
+            <span class="task-count">
+                {{ tasks|length }} result{{ tasks|length|pluralize }}
+            </span>
+        </div>
+
+        {% for task in tasks %}
+
+            <a
+                class="search-result"
+                href="{% url 'tasks:daily_date' task.task_date|date:'Y-m-d' %}"
+            >
+
+                <span
+                    class="dash-check"
+                    role="img"
+                    aria-label="{% if task.is_completed %}Completed{% else %}Not completed{% endif %}"
+                >
+                    {% if task.is_completed %}
+                        ✓
+                    {% else %}
+                        ○
+                    {% endif %}
+                </span>
+
+                <span>
+                    <strong>{{ task.title }}</strong>
+
+                    <small>
+                        {{ task.task_date|date:"M j, Y" }}
+
+                        {% if task.description %}
+                            · {{ task.description|truncatechars:70 }}
+                        {% endif %}
+                    </small>
+                </span>
+
+                <span class="search-arrow" aria-hidden="true">
+                    →
+                </span>
+
+            </a>
+
+        {% empty %}
+
+            <p class="side-empty">
+                {% if query %}
+                    No matching tasks.
+                {% else %}
+                    Enter a search term to find your tasks.
+                {% endif %}
+            </p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- ==================== CHALLENGE RESULTS ==================== -->
+
+    <section
+        class="task-panel"
+        aria-labelledby="challenge-results-title"
+    >
+
+        <div class="panel-heading">
+            <div>
+                <h3 id="challenge-results-title">Challenges</h3>
+                <span>Explore something new</span>
+            </div>
+
+            <span class="task-count">
+                {{ challenges|length }} result{{ challenges|length|pluralize }}
+            </span>
+        </div>
+
+        {% for challenge in challenges %}
+
+            <a
+                class="search-result"
+                href="{% url 'challenges:detail' challenge.pk %}"
+            >
+
+                <span class="challenge-symbol" aria-hidden="true">
+                    {% if challenge.challenge_type == 'DAILY_PLAN' %}
+                        ⌘
+                    {% elif challenge.challenge_type == 'RECURRING' %}
+                        ↻
+                    {% else %}
+                        ◇
+                    {% endif %}
+                </span>
+
+                <span>
+                    <strong>{{ challenge.name }}</strong>
+
+                    <small>
+                        {{ challenge.get_challenge_type_display }}
+                        ·
+                        {{ challenge.duration }} day{{ challenge.duration|pluralize }}
+                    </small>
+                </span>
+
+                <span class="search-arrow" aria-hidden="true">
+                    →
+                </span>
+
+            </a>
+
+        {% empty %}
+
+            <p class="side-empty">
+                {% if query %}
+                    No matching challenges.
+                {% else %}
+                    Enter a search term to discover challenges.
+                {% endif %}
+            </p>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

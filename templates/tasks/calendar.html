@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+
+{% block title %}Calendar · TaskForge{% endblock %}
+
+{% block crumb %}Calendar{% endblock %}
+
+{% block content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="page-heading">
+    <div>
+        <div class="eyebrow">YOUR RHYTHM, AT A GLANCE</div>
+
+        <h1>
+            Calendar<span class="heading-period">.</span>
+        </h1>
+
+        <p class="page-sub">
+            See the small steps that make up your progress.
+        </p>
+    </div>
+</section>
+
+<!-- ==================== CALENDAR PAGE ==================== -->
+
+<div class="calendar-page-grid">
+
+    <!-- ==================== MONTHLY CALENDAR ==================== -->
+
+    <section
+        class="calendar-panel large-calendar"
+        aria-labelledby="calendar-month-title"
+    >
+
+        <!-- Calendar Toolbar -->
+
+        <div class="calendar-toolbar">
+
+            <div class="month-switch">
+
+                <a
+                    href="?month={{ previous_month|urlencode }}"
+                    aria-label="Previous month"
+                    title="Previous month"
+                >
+                    ←
+                </a>
+
+                <h2 id="calendar-month-title">
+                    {{ month|date:"F Y" }}
+                </h2>
+
+                <a
+                    href="?month={{ next_month|urlencode }}"
+                    aria-label="Next month"
+                    title="Next month"
+                >
+                    →
+                </a>
+
+            </div>
+
+            <a
+                class="button secondary"
+                href="?month={{ today|date:'Y-m' }}&amp;date={{ today|date:'Y-m-d' }}"
+            >
+                Today
+            </a>
+
+        </div>
+
+        <!-- ==================== MONTH GRID ==================== -->
+
+        <div class="month-grid">
+
+            <!-- Weekday Headings -->
+
+            <div class="weekday-row">
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+                <span>Sun</span>
+            </div>
+
+            <!-- Calendar Days -->
+
+            {% for week in weeks %}
+                {% for item in week %}
+
+                    <a
+                        class="month-cell{% if not item.in_month %} outside-month{% endif %}{% if item.date == selected %} selected-day{% endif %}{% if item.date == today %} today-cell{% endif %}"
+                        href="?month={{ item.date|date:'Y-m' }}&amp;date={{ item.date|date:'Y-m-d' }}"
+                        aria-label="{{ item.date|date:'l, F j, Y' }}, {{ item.percent }} percent completed{% if item.date == selected %}, selected{% endif %}"
+                        {% if item.date == today %}
+                            aria-current="date"
+                        {% endif %}
+                    >
+
+                        <span>
+                            {{ item.date|date:"j" }}
+                        </span>
+
+                        <small>
+                            {{ item.percent }}%
+                        </small>
+
+                        <i class="cell-meter" aria-hidden="true">
+                            <b data-progress="{{ item.percent }}"></b>
+                        </i>
+
+                    </a>
+
+                {% endfor %}
+            {% empty %}
+
+                <p class="side-empty">
+                    No calendar data available.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- ==================== CALENDAR LEGEND ==================== -->
+
+        <div class="calendar-legend">
+
+            <span>
+                <i class="legend-dot complete" aria-hidden="true"></i>
+                Complete
+            </span>
+
+            <span>
+                <i class="legend-dot started" aria-hidden="true"></i>
+                In progress
+            </span>
+
+            <span>
+                <i class="legend-dot" aria-hidden="true"></i>
+                No tasks
+            </span>
+
+            <span>
+                <i class="legend-dot today-legend" aria-hidden="true"></i>
+                Today
+            </span>
+
+        </div>
+
+    </section>
+
+    <!-- ==================== SELECTED DAY SUMMARY ==================== -->
+
+    <aside
+        class="calendar-summary task-panel"
+        aria-labelledby="calendar-summary-title"
+    >
+
+        <span class="eyebrow" id="calendar-summary-title">
+            {{ selected|date:"l, F j, Y"|upper }}
+        </span>
+
+        <!-- Completion Statistics -->
+
+        <h2>
+            {{ selected_complete }}
+            <small>/ {{ selected_count }}</small>
+        </h2>
+
+        <p>Tasks completed</p>
+
+        <!-- Daily Progress -->
+
+        <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Selected day task completion"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="{{ selected_percent }}"
+        >
+            <i
+                data-progress="{{ selected_percent }}"
+                aria-hidden="true"
+            ></i>
+        </div>
+
+        <!-- ==================== DAILY TASKS ==================== -->
+
+        <h3>Tasks for this day</h3>
+
+        {% for task in selected_tasks %}
+
+            <div class="dash-task{% if task.is_completed %} completed{% endif %}">
+
+                <span
+                    class="dash-check"
+                    role="img"
+                    aria-label="{% if task.is_completed %}Completed{% else %}Not completed{% endif %}"
+                >
+                    {% if task.is_completed %}
+                        ✓
+                    {% else %}
+                        ○
+                    {% endif %}
+                </span>
+
+                <div>
+                    <strong>{{ task.title }}</strong>
+
+                    <small>
+                        {{ task.get_category_display }}
+                        ·
+                        {{ task.get_priority_display }}
+                    </small>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="side-empty">
+                No tasks planned for this day.
+            </p>
+
+        {% endfor %}
+
+        <!-- View Selected Day -->
+
+        <a
+            class="text-link calendar-view-day"
+            href="{% url 'tasks:daily_date' selected|date:'Y-m-d' %}"
+        >
+            View all tasks for this day
+            <span aria-hidden="true">→</span>
+        </a>
+
+    </aside>
+
+</div>
+
+{% endblock %}

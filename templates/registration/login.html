@@ -1,0 +1,280 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign in · TaskForge{% endblock %}
+
+{% block auth_content %}
+
+<main class="auth-page">
+
+    <div class="auth-shell">
+
+        <!-- ==================== AUTH STORY ==================== -->
+
+        <section class="auth-story">
+
+            <a class="brand auth-brand" href="{% url 'login' %}">
+                <span class="brand-mark" aria-hidden="true">✳</span>
+                <span>TaskForge</span>
+            </a>
+
+            <div class="auth-story-copy">
+
+                <span class="eyebrow">
+                    A LITTLE PROGRESS, EVERY DAY
+                </span>
+
+                <h1>
+                    Stay focused.<br>
+                    <em>Achieve more.</em>
+                </h1>
+
+                <p>
+                    Build better habits and move toward your goals
+                    one task at a time.
+                </p>
+
+                <!-- Daily Tasks -->
+
+                <div class="auth-benefit">
+
+                    <span aria-hidden="true">✓</span>
+
+                    <div>
+                        <strong>Track daily tasks</strong>
+                        <small>Make space for the work that matters.</small>
+                    </div>
+
+                </div>
+
+                <!-- Challenges -->
+
+                <div class="auth-benefit">
+
+                    <span aria-hidden="true">◇</span>
+
+                    <div>
+                        <strong>Join challenges</strong>
+                        <small>Find a rhythm and keep showing up.</small>
+                    </div>
+
+                </div>
+
+                <!-- Progress -->
+
+                <div class="auth-benefit">
+
+                    <span aria-hidden="true">↗</span>
+
+                    <div>
+                        <strong>See your progress</strong>
+                        <small>Celebrate every small win along the way.</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================== DASHBOARD PREVIEW ==================== -->
+
+            <div
+                class="auth-art-card"
+                role="group"
+                aria-label="Example daily progress"
+            >
+
+                <div class="auth-art-top">
+                    <span>YOUR DAILY MOMENTUM</span>
+                    <span aria-hidden="true">✳</span>
+                </div>
+
+                <div class="auth-art-stat">
+                    <strong>75%</strong>
+                    <span>of today's tasks done</span>
+                </div>
+
+                <div
+                    class="auth-art-track"
+                    role="progressbar"
+                    aria-label="Example task completion"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="75"
+                >
+                    <i aria-hidden="true"></i>
+                </div>
+
+                <div class="auth-art-task done">
+                    <b>✓</b>
+                    Practice a little every day
+                </div>
+
+                <div class="auth-art-task">
+                    <b>○</b>
+                    Keep building your next idea
+                </div>
+
+                <div class="auth-art-spark" aria-hidden="true">
+                    ⌁
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================== AUTH FORM ==================== -->
+
+        <section class="auth-form-side">
+
+            <!-- Theme Toggle -->
+
+            <button
+                class="theme-toggle auth-theme-toggle"
+                id="auth-theme-toggle"
+                type="button"
+                aria-label="Toggle theme"
+                title="Toggle theme"
+            >
+                <span aria-hidden="true">◐</span>
+            </button>
+
+
+            <div class="auth-card">
+
+                <div class="eyebrow">
+                    WELCOME BACK
+                </div>
+
+                <h2>Make today count.</h2>
+
+                <p class="auth-sub">
+                    Sign in to pick up where you left off.
+                </p>
+
+
+                <!-- ==================== LOGIN FORM ==================== -->
+
+                <form
+                    method="post"
+                    class="form-stack"
+                    id="login-form"
+                >
+
+                    {% csrf_token %}
+
+                    <!-- Redirect Destination -->
+
+                    {% if next %}
+
+                        <input
+                            type="hidden"
+                            name="next"
+                            value="{{ next }}"
+                        >
+
+                    {% endif %}
+
+
+                    <!-- Non-field Errors -->
+
+                    {% if form.non_field_errors %}
+
+                        <div class="form-errors" role="alert">
+                            {{ form.non_field_errors }}
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Username or Email -->
+
+                    <label for="{{ form.identifier.id_for_label }}">
+                        Username or email
+                    </label>
+
+                    {{ form.identifier }}
+                    {{ form.identifier.errors }}
+
+
+                    <!-- Password -->
+
+                    <label for="{{ form.password.id_for_label }}">
+                        Password
+                    </label>
+
+                    {{ form.password }}
+                    {{ form.password.errors }}
+
+
+                    <!-- Login Options -->
+
+                    <div class="login-options">
+
+                        <label for="id_remember">
+
+                            <input
+                                type="checkbox"
+                                name="remember"
+                                id="id_remember"
+                                value="1"
+                                {% if request.POST.remember %}checked{% endif %}
+                            >
+
+                            Remember me
+
+                        </label>
+
+                        <a href="{% url 'password_reset' %}">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- Submit Button -->
+
+                    <button
+                        class="button primary wide"
+                        id="login-submit"
+                        type="submit"
+                    >
+                        Sign in
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </form>
+
+
+                <!-- Registration Link -->
+
+                <p class="auth-footer">
+
+                    New to TaskForge?
+
+                    <a href="{% url 'signup' %}">
+                        Create an account
+                    </a>
+
+                </p>
+
+            </div>
+
+
+            <!-- Auth Footer -->
+
+            <p class="auth-note">
+
+                Small steps. Stronger habits.
+
+                <span aria-hidden="true">✳</span>
+
+            </p>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

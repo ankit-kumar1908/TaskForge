@@ -1,0 +1,91 @@
+{% extends 'marketing/base.html' %}
+
+{% block title %}Challenges · TaskForge{% endblock %}
+{% block meta_description %}Explore TaskForge community challenges, see how many people have joined, and find your next small step.{% endblock %}
+
+{% block marketing_content %}
+<section class="challenge-marketing-hero" aria-labelledby="challenge-marketing-title">
+    <div class="challenge-marketing-copy">
+        <span class="eyebrow">CHALLENGES</span>
+        <h1 id="challenge-marketing-title">Push Your Limits.<br>Achieve <em>More.</em></h1>
+        <p>Join a community challenge, build a steady habit, and celebrate every step forward.</p>
+        <div class="challenge-hero-points">
+            <span><b>✓</b> Small daily steps</span>
+            <span><b>♧</b> Grow together</span>
+        </div>
+    </div>
+    <div class="challenge-trophy-scene" aria-hidden="true">
+        <div class="trophy-glow"></div>
+        <span class="trophy-spark spark-one">✦</span>
+        <span class="trophy-spark spark-two">✦</span>
+        <span class="trophy-confetti confetti-one">◆</span>
+        <span class="trophy-confetti confetti-two">●</span>
+        <div class="trophy-cup">🏆</div>
+        <div class="trophy-podium"><i></i><i></i><i></i></div>
+    </div>
+</section>
+
+<section class="challenge-discovery" aria-labelledby="challenge-discovery-title">
+    <div class="challenge-discovery-main">
+        <div class="challenge-discovery-toolbar">
+            <div class="challenge-marketing-tab"><span aria-hidden="true">✦</span> Most joined <b>{{ popular_count }}</b></div>
+            <form class="challenge-marketing-search" method="get" action="{% url 'challenges:list' %}">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" name="q" value="{{ query }}" placeholder="Search challenges..." aria-label="Search challenges">
+                <button type="submit" aria-label="Search">⌕</button>
+            </form>
+        </div>
+
+        <div class="challenge-marketing-intro">
+            <div>
+                <span class="eyebrow">COMMUNITY FAVORITES</span>
+                <h2 id="challenge-discovery-title">Find your next challenge</h2>
+            </div>
+            <p>Showing the most joined active challenges</p>
+        </div>
+
+        <div class="challenge-marketing-grid">
+            {% for challenge in challenges %}
+                <article class="challenge-marketing-card">
+                    <div class="challenge-marketing-art {% cycle 'art-purple' 'art-violet' 'art-green' 'art-orange' %}" aria-hidden="true">
+                        <span class="challenge-rank">{% if forloop.counter == 1 %}★ Most joined{% else %}✦ Community pick{% endif %}</span>
+                        <span class="challenge-art-symbol">{% if challenge.challenge_type == 'DAILY_PLAN' %}◷{% else %}↻{% endif %}</span>
+                        <span class="challenge-art-orbit orbit-a"></span><span class="challenge-art-orbit orbit-b"></span>
+                    </div>
+                    <div class="challenge-marketing-card-body">
+                        <span class="challenge-marketing-type">{% if challenge.challenge_type == 'DAILY_PLAN' %}DAILY PLAN{% else %}RECURRING PRACTICE{% endif %}</span>
+                        <h3>{{ challenge.name }}</h3>
+                        <p>{{ challenge.description|default:"A practical daily challenge to help you build momentum." }}</p>
+                        <div class="challenge-marketing-stats">
+                            <span><b>♧</b>{{ challenge.participant_count }} joined</span>
+                            <span><b>▦</b>{{ challenge.duration }} days</span>
+                        </div>
+                        <a class="challenge-marketing-link" href="{% url 'challenges:detail' challenge.pk %}">View challenge <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="challenge-marketing-empty">
+                    <span aria-hidden="true">✦</span>
+                    <h3>No challenges found</h3>
+                    <p>Try another search, or check back as the community adds new challenges.</p>
+                    {% if query %}<a class="button secondary" href="{% url 'challenges:list' %}">Clear search</a>{% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <aside class="challenge-marketing-aside">
+        <div class="challenge-aside-icon" aria-hidden="true">✦</div>
+        <span class="eyebrow">YOUR NEXT STEP</span>
+        <h2>Progress feels better together.</h2>
+        <p>Choose a challenge, join the community, and keep track of each day as you go.</p>
+        <ol>
+            <li><b>1</b><span>Find a challenge that fits your goal</span></li>
+            <li><b>2</b><span>Sign in or create your free account</span></li>
+            <li><b>3</b><span>Show up and build your streak</span></li>
+        </ol>
+        <a class="button primary" href="{% url 'signup' %}">Get started free <span aria-hidden="true">→</span></a>
+        <small>Already have an account? <a href="{% url 'login' %}">Log in</a></small>
+    </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,443 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ challenge.name }} · TaskForge{% endblock %}
+
+{% block crumb %}
+    <a href="{% url 'challenges:list' %}">Challenges</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ challenge.name }}</span>
+{% endblock %}
+
+{% block content %}
+
+<!-- ==================== CHALLENGE HEADING ==================== -->
+
+<section class="challenge-detail-heading">
+
+    <div>
+
+        <a class="back-link" href="{% url 'challenges:list' %}">
+            ← All challenges
+        </a>
+
+        <div class="eyebrow detail-type">
+
+            {% if challenge.challenge_type == 'DAILY_PLAN' %}
+                ✳ &nbsp;DAILY PLAN
+            {% elif challenge.challenge_type == 'RECURRING' %}
+                ↻ &nbsp;RECURRING PRACTICE
+            {% endif %}
+
+        </div>
+
+        <h1>
+            {{ challenge.name }}<span class="heading-period">.</span>
+        </h1>
+
+        {% if challenge.description %}
+            <p>{{ challenge.description }}</p>
+        {% endif %}
+
+        <div class="detail-meta">
+
+            <span>
+                ▦ &nbsp;{{ challenge.duration }} days
+            </span>
+
+            <span>
+                ♧ &nbsp;{{ challenge.participants.count }} participants
+            </span>
+
+            <span>
+                ◷ &nbsp;{{ challenge.start_date|date:"M j" }}
+                —
+                {{ challenge.end_date|date:"M j, Y" }}
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- Challenge Participation -->
+
+    {% if is_participant %}
+
+        <span class="joined-badge">
+            ✓ &nbsp;You're in
+        </span>
+
+    {% elif not join_open %}
+
+        <span class="joined-badge">Challenge ended</span>
+
+    {% elif user.is_authenticated %}
+
+        <form
+            method="post"
+            action="{% url 'challenges:join' challenge.pk %}"
+        >
+
+            {% csrf_token %}
+
+            <button class="button primary" type="submit">
+                Join challenge →
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <a
+            class="button primary"
+            href="{% url 'login' %}?next={{ request.path|urlencode }}"
+        >
+            Sign in to join →
+        </a>
+
+    {% endif %}
+
+</section>
+
+
+<!-- ==================== CHALLENGE CALENDAR ==================== -->
+
+<div class="detail-grid">
+
+    <section class="calendar-panel">
+
+        <div class="panel-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    YOUR JOURNEY
+                </span>
+
+                <h3>Daily progress</h3>
+
+            </div>
+
+            <span class="date-pill">
+                {{ challenge.duration }} day view
+            </span>
+
+        </div>
+
+
+        <!-- Calendar Legend -->
+
+        <div class="calendar-legend">
+
+            <span>
+                <i class="legend-dot" aria-hidden="true"></i>
+                Not started
+            </span>
+
+            <span>
+                <i class="legend-dot started" aria-hidden="true"></i>
+                In progress
+            </span>
+
+            <span>
+                <i class="legend-dot complete" aria-hidden="true"></i>
+                Complete
+            </span>
+
+        </div>
+
+
+        <!-- Calendar Days -->
+
+        <div class="calendar-grid" id="challenge-calendar">
+
+            {% for day in days %}
+
+                <a
+                    class="calendar-day{% if day.date == selected %} calendar-selected{% endif %}{% if day.percent == 100 %} calendar-complete{% elif day.percent > 0 %} calendar-started{% endif %}"
+                    href="?date={{ day.date|date:'Y-m-d' }}"
+                    title="{{ day.date|date:'M j, Y' }} · {{ day.percent }}%"
+                    aria-label="{{ day.date|date:'F j, Y' }}, {{ day.percent }} percent complete"
+                    {% if day.date == selected %}
+                        aria-current="true"
+                    {% endif %}
+                    data-date="{{ day.date|date:'Y-m-d' }}"
+                >
+
+                    <span>
+                        {{ day.date|date:"d" }}
+                    </span>
+
+                    {% if day.percent > 0 %}
+
+                        <i>{{ day.percent }}%</i>
+
+                    {% else %}
+
+                        <i>{{ day.date|date:"D" }}</i>
+
+                    {% endif %}
+
+                </a>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <strong>No challenge dates available.</strong>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Calendar Date Range -->
+
+        <div class="calendar-key">
+
+            <span>
+                <i aria-hidden="true">◀</i>
+                {{ challenge.start_date|date:"M j, Y" }}
+            </span>
+
+            <span>
+                {{ challenge.end_date|date:"M j, Y" }}
+                <i aria-hidden="true">▶</i>
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================== DAILY PROGRESS ==================== -->
+
+    <aside class="progress-card">
+
+        <span class="eyebrow">
+            {{ selected|date:"l, F j"|upper }}
+        </span>
+
+        <div
+            class="ring"
+            id="daily-progress-ring"
+            data-progress-ring="{{ percent }}"
+            role="progressbar"
+            aria-label="Daily challenge progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="{{ percent }}"
+        >
+
+            <div>
+
+                <strong>
+                    {{ percent }}<small>%</small>
+                </strong>
+
+                <span>COMPLETE</span>
+
+            </div>
+
+        </div>
+
+        <p>
+
+            <strong>
+                {{ done }} of {{ day_tasks|length }}
+            </strong>
+
+            tasks finished
+
+        </p>
+
+        <div class="progress-divider"></div>
+
+        <span class="progress-caption">
+
+            {% if not is_participant %}
+
+                Join this challenge to track your progress.
+
+            {% elif not day_tasks %}
+
+                No tasks scheduled for this day.
+
+            {% elif percent == 100 %}
+
+                Beautifully done. Keep that momentum.
+
+            {% elif percent > 0 %}
+
+                You're on your way. Keep it going.
+
+            {% else %}
+
+                Every journey starts with one step.
+
+            {% endif %}
+
+        </span>
+
+    </aside>
+
+</div>
+
+
+<!-- ==================== DAILY TASKS ==================== -->
+
+<section class="challenge-day-panel" id="challenge-day-panel">
+
+    <div class="panel-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                DAY {{ day_index }}
+            </span>
+
+            <h3>
+
+                {{ selected|date:"F j" }}
+
+                <span class="heading-muted">
+                    · Your plan
+                </span>
+
+            </h3>
+
+        </div>
+
+        <span class="task-count">
+            {{ day_tasks|length }} tasks
+        </span>
+
+    </div>
+
+
+    <!-- Completion Availability -->
+
+    {% if not is_participant %}
+
+        <p class="field-hint">
+            Join this challenge to complete its tasks.
+        </p>
+
+    {% elif selected < today %}
+
+        <p class="field-hint">
+            This day has ended. Task completion is no longer available.
+        </p>
+
+    {% elif selected > today %}
+
+        <p class="field-hint">
+            These tasks will become available on their scheduled date.
+        </p>
+
+    {% endif %}
+
+
+    <!-- Task List -->
+
+    {% for task in day_tasks %}
+
+        <article
+            class="task-row{% if task.id in done_ids %} completed{% endif %}"
+            data-task-id="{{ task.id }}"
+        >
+
+            <!-- Task Completion -->
+
+            {% if selected == today and is_participant %}
+
+                <form
+                    method="post"
+                    class="task-toggle-form"
+                    action="{% url 'challenges:toggle' challenge.pk task.pk %}?date={{ selected|date:'Y-m-d' }}"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        class="check-button"
+                        type="submit"
+                        aria-label="{% if task.id in done_ids %}Mark incomplete{% else %}Mark complete{% endif %}: {{ task.title }}"
+                        aria-pressed="{% if task.id in done_ids %}true{% else %}false{% endif %}"
+                    >
+
+                        {% if task.id in done_ids %}
+                            ✓
+                        {% endif %}
+
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <span
+                    class="check-button"
+                    role="checkbox"
+                    aria-label="{{ task.title }}"
+                    aria-checked="{% if task.id in done_ids %}true{% else %}false{% endif %}"
+                    aria-disabled="true"
+                    title="Task completion is unavailable for this date or membership status"
+                >
+
+                    {% if task.id in done_ids %}
+                        ✓
+                    {% endif %}
+
+                </span>
+
+            {% endif %}
+
+
+            <!-- Task Information -->
+
+            <div class="task-copy">
+
+                <strong>{{ task.title }}</strong>
+
+                {% if task.description %}
+
+                    <p>{{ task.description }}</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Task Schedule -->
+
+            <span class="task-day-label">
+
+                {% if challenge.challenge_type == 'RECURRING' %}
+
+                    DAILY
+
+                {% else %}
+
+                    DAY {{ task.day_number }}
+
+                {% endif %}
+
+            </span>
+
+        </article>
+
+    {% empty %}
+
+        <div class="empty-state">
+
+            <strong>No tasks planned for this day.</strong>
+
+            <p>There are no scheduled activities for this date.</p>
+
+        </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile · TaskForge{% endblock %}
+
+{% block crumb %}Profile{% endblock %}
+
+{% block content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="page-heading">
+    <div>
+        <div class="eyebrow">YOUR SPACE, YOUR PACE</div>
+
+        <h1>
+            Profile<span class="heading-period">.</span>
+        </h1>
+
+        <p class="page-sub">
+            A little snapshot of the work you have put in.
+        </p>
+    </div>
+
+    <a class="button secondary" href="{% url 'tasks:settings' %}">
+        Edit profile <span aria-hidden="true">→</span>
+    </a>
+</section>
+
+<!-- ==================== PROFILE LAYOUT ==================== -->
+
+<div class="profile-layout">
+
+    <!-- ==================== PROFILE INFORMATION ==================== -->
+
+    <section
+        class="task-panel profile-card"
+        aria-labelledby="profile-name"
+    >
+
+        {% with display_name=profile.full_name|default:user.username %}
+
+            <!-- Profile Identity -->
+
+            <div class="profile-identity">
+
+                <div class="profile-avatar" aria-hidden="true">
+                    {{ display_name|slice:":1"|upper }}
+                </div>
+
+                <div>
+                    <h2 id="profile-name">
+                        {{ display_name }}
+                    </h2>
+
+                    <p>
+                        {{ user.email|default:"Add an email address in settings" }}
+                    </p>
+
+                    {% if user.date_joined %}
+                        <span class="member-since">
+                            Member since {{ user.date_joined|date:"F Y" }}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <span class="profile-level">
+                    TASKFORGE MEMBER
+                </span>
+
+            </div>
+
+        {% endwith %}
+
+        <!-- ==================== PROFILE BIOGRAPHY ==================== -->
+
+        <div class="profile-bio">
+
+            <span class="eyebrow">ABOUT ME</span>
+
+            <p>
+                {{ profile.bio|default:"Your story is still being written. Add a short introduction in settings."|linebreaksbr }}
+            </p>
+
+        </div>
+
+        <!-- ==================== PROFILE METADATA ==================== -->
+
+        <div class="profile-meta">
+
+            <div>
+                <small>Username</small>
+                <strong>{{ user.username }}</strong>
+            </div>
+
+            <div>
+                <small>Timezone</small>
+                <strong>
+                    {{ profile.timezone|default:"Not configured" }}
+                </strong>
+            </div>
+
+            <div>
+                <small>Theme</small>
+                <strong>
+                    {{ profile.get_theme_display|default:"Not configured" }}
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==================== PROFILE STATISTICS ==================== -->
+
+    <aside
+        class="task-panel profile-summary"
+        aria-labelledby="profile-progress-title"
+    >
+
+        <h3 id="profile-progress-title">
+            Your progress so far
+        </h3>
+
+        <!-- Total Tasks -->
+
+        <div class="profile-stat">
+
+            <span class="stat-icon violet-icon" aria-hidden="true">
+                ▦
+            </span>
+
+            <div>
+                <strong>{{ task_count|default_if_none:"0" }}</strong>
+                <small>Tasks planned</small>
+            </div>
+
+        </div>
+
+        <!-- Completion Rate -->
+
+        <div class="profile-stat">
+
+            <span class="stat-icon success-icon" aria-hidden="true">
+                ✓
+            </span>
+
+            <div>
+                <strong>{{ completion_rate|default_if_none:"0" }}%</strong>
+                <small>Completion rate</small>
+            </div>
+
+        </div>
+
+        <!-- Joined Challenges -->
+
+        <div class="profile-stat">
+
+            <span class="stat-icon fire-icon" aria-hidden="true">
+                ◇
+            </span>
+
+            <div>
+                <strong>{{ challenge_count|default_if_none:"0" }}</strong>
+                <small>Challenges joined</small>
+            </div>
+
+        </div>
+
+        <a class="text-link" href="{% url 'tasks:progress' %}">
+            View your progress
+            <span aria-hidden="true">→</span>
+        </a>
+
+    </aside>
+
+</div>
+
+<!-- ==================== PROFILE MOTIVATION ==================== -->
+
+<section class="task-panel profile-note">
+
+    <span class="brand-mark" aria-hidden="true">✳</span>
+
+    <div>
+        <strong>Keep building your rhythm.</strong>
+
+        <p>
+            Every day gives you another chance to show up for yourself.
+        </p>
+    </div>
+
+    <a class="button primary" href="{% url 'tasks:daily' %}">
+        See today's tasks
+        <span aria-hidden="true">→</span>
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,246 @@
+{% extends 'marketing/base.html' %}
+
+{% block title %}TaskForge · Small steps. Big progress.{% endblock %}
+{% block meta_description %}Build better habits, organize daily tasks, and join meaningful challenges with TaskForge. Small steps make big progress.{% endblock %}
+{% block social_title %}TaskForge — Small steps. Big progress.{% endblock %}
+{% block social_description %}Build better habits, organize daily tasks, and join meaningful challenges. Start your next step with TaskForge.{% endblock %}
+{% block twitter_title %}TaskForge — Small steps. Big progress.{% endblock %}
+{% block twitter_description %}Build better habits, organize daily tasks, and join meaningful challenges with TaskForge.{% endblock %}
+
+{% block marketing_content %}
+
+<!-- ==================== HERO SECTION ==================== -->
+
+<section class="marketing-hero" aria-labelledby="hero-title">
+
+    <div class="hero-copy">
+
+        <span class="hero-kicker">
+            <i aria-hidden="true">✳</i>
+            BUILD HABITS. ACHIEVE GOALS.
+        </span>
+
+        <h1 id="hero-title">
+            Stay Consistent.<br>
+            Achieve <em>Greatness.</em>
+        </h1>
+
+        <p>
+            Build better habits, complete daily tasks, and tackle
+            meaningful challenges—one small step at a time.
+        </p>
+
+        <!-- Hero Actions -->
+
+        <div class="hero-actions">
+
+            <a class="button primary" href="{% url 'signup' %}">
+                Get started — it's free
+                <span aria-hidden="true">→</span>
+            </a>
+
+            <a
+                class="hero-secondary"
+                href="{% url 'tasks:how_it_works' %}"
+            >
+                <span aria-hidden="true">▷</span>
+                How it works
+            </a>
+
+        </div>
+
+        <!-- Feature Highlights -->
+
+        <div class="hero-points">
+
+            <div class="hero-point">
+
+                <b aria-hidden="true">✓</b>
+
+                <span>
+                    Daily tasks
+                    <small>Build a steady rhythm</small>
+                </span>
+
+            </div>
+
+            <div class="hero-point">
+
+                <b aria-hidden="true">◇</b>
+
+                <span>
+                    Exciting challenges
+                    <small>Push your limits</small>
+                </span>
+
+            </div>
+
+            <div class="hero-point">
+
+                <b aria-hidden="true">↗</b>
+
+                <span>
+                    Track progress
+                    <small>See your growth</small>
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================== DASHBOARD PREVIEW ==================== -->
+
+    <div
+        class="hero-preview"
+        role="group"
+        aria-label="Example TaskForge dashboard"
+    >
+
+        <div class="preview-device-stage" aria-hidden="true">
+            <div class="preview-window">
+                <aside class="preview-sidebar">
+                    <span class="preview-sidebar-logo">?</span>
+                    <span class="selected">?</span><span>?</span><span>?</span>
+                    <span>?</span><span>?</span><span class="preview-sidebar-spacer"></span>
+                    <span>?</span><span>?</span>
+                </aside>
+
+                <div class="preview-dashboard-content">
+                    <div class="preview-welcome">
+                        <div>
+                            <strong>Welcome back! <span aria-hidden="true">?</span></strong>
+                            <small>Keep pushing forward and stay consistent.</small>
+                        </div>
+                        <span class="preview-streak"><b>?? 12</b><small>Day streak</small></span>
+                        <span class="preview-calendar-icon">?</span>
+                    </div>
+
+                    <div class="preview-cards">
+                        <div class="preview-progress">
+                            <span>DAILY PROGRESS</span>
+                            <div class="preview-ring" role="progressbar" aria-label="Illustrative daily progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"><strong>75%</strong></div>
+                            <small>3 of 4 tasks</small>
+                        </div>
+                        <div class="preview-tasks">
+                            <span>TODAY'S TASKS <b>View all</b></span>
+                            <p><i class="is-done">?</i> Morning workout <small>7:00 AM</small></p>
+                            <p><i class="is-done">?</i> Read 20 pages <small>9:00 AM</small></p>
+                            <p><i class="is-done">?</i> Learn something new <small>11:00 AM</small></p>
+                            <p><i></i> Take a mindful break <small>4:00 PM</small></p>
+                        </div>
+                    </div>
+
+                    <div class="preview-bottom-cards">
+                        <div class="preview-challenge">
+                            <span>CURRENT CHALLENGE</span>
+                            <strong>30 Days of Better Habits <i>In progress</i></strong>
+                            <div class="progress-track" role="progressbar" aria-label="Illustrative challenge progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><i style="width:60%"></i></div>
+                            <small>18 of 30 days complete <b>60%</b></small>
+                        </div>
+                        <div class="preview-weekly">
+                            <span>WEEKLY PROGRESS</span>
+                            <strong>+24%</strong>
+                            <small>vs last week</small>
+                            <svg viewBox="0 0 180 62" role="img" aria-label="Illustrative weekly progress trend">
+                                <defs><linearGradient id="previewChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b7cff" stop-opacity=".28"/><stop offset="1" stop-color="#8b7cff" stop-opacity="0"/></linearGradient></defs>
+                                <path class="chart-fill" d="M2 53 L28 39 L52 44 L79 27 L104 34 L133 16 L158 21 L178 4 L178 62 L2 62 Z"/>
+                                <path class="chart-line" d="M2 53 L28 39 L52 44 L79 27 L104 34 L133 16 L158 21 L178 4"/>
+                                <circle cx="178" cy="4" r="3.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-phone">
+                <div class="phone-speaker"></div>
+                <div class="phone-screen">
+                    <span class="phone-status">9:41 <b>? ? ?</b></span>
+                    <strong>Good morning!</strong>
+                    <small>Let's make today count.</small>
+                    <div class="phone-streak">?? 12 <small>Day streak</small></div>
+                    <div class="phone-progress"><b>75%</b><small>Daily progress</small></div>
+                    <div class="phone-tasks"><strong>Today's tasks</strong><span>? Morning workout</span><span>? Read 20 pages</span><span>? Learn something new</span><span>? Mindful break</span></div>
+                </div>
+            </div>
+
+            <div class="preview-plant"><i></i><i></i><i></i><b></b></div>
+        </div>
+
+        <!-- Decorative Elements -->
+
+        <div
+            class="hero-orbit orbit-one"
+            aria-hidden="true"
+        ></div>
+
+        <div
+            class="hero-orbit orbit-two"
+            aria-hidden="true"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================== HOW IT WORKS STRIP ==================== -->
+
+<section class="marketing-strip" aria-label="How TaskForge works">
+
+    <article class="marketing-step">
+
+        <span aria-hidden="true">01</span>
+
+        <strong>Plan your day</strong>
+
+        <p>Give your attention a clear direction.</p>
+
+    </article>
+
+    <article class="marketing-step">
+
+        <span aria-hidden="true">02</span>
+
+        <strong>Show up today</strong>
+
+        <p>Turn your goals into small actions.</p>
+
+    </article>
+
+    <article class="marketing-step">
+
+        <span aria-hidden="true">03</span>
+
+        <strong>Celebrate progress</strong>
+
+        <p>Notice how far the little steps take you.</p>
+
+    </article>
+
+</section>
+
+
+<!-- ==================== CALL TO ACTION ==================== -->
+
+<section class="marketing-cta" aria-labelledby="home-cta-title">
+
+    <span class="eyebrow">
+        YOUR NEXT CHAPTER STARTS HERE
+    </span>
+
+    <h2 id="home-cta-title">
+        Make a little progress today.
+    </h2>
+
+    <a class="button primary" href="{% url 'signup' %}">
+        Create your free account
+        <span aria-hidden="true">→</span>
+    </a>
+
+</section>
+
+{% endblock %}

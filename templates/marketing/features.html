@@ -1,0 +1,178 @@
+{% extends 'marketing/base.html' %}
+
+{% block title %}Features · TaskForge{% endblock %}
+
+{% block marketing_content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="marketing-heading" aria-labelledby="features-title">
+
+    <span class="eyebrow">FEATURES</span>
+
+    <h1 id="features-title">
+        Everything you need to<br>
+        build <em>better habits.</em>
+    </h1>
+
+    <p>
+        Simple tools to help you stay consistent
+        and make progress you can see.
+    </p>
+
+</section>
+
+
+<!-- ==================== FEATURES GRID ==================== -->
+
+<section class="feature-grid" aria-label="TaskForge features">
+
+    <!-- Daily Tasks -->
+
+    <article class="feature-card">
+
+        <span class="feature-icon purple" aria-hidden="true">
+            ✓
+        </span>
+
+        <h2 class="feature-title">Daily tasks</h2>
+
+        <p class="feature-description">
+            Plan your day, set priorities, and keep
+            your next step in sight.
+        </p>
+
+        <a class="feature-link" href="{% url 'signup' %}">
+            Plan your day <span aria-hidden="true">→</span>
+        </a>
+
+    </article>
+
+
+    <!-- Challenges -->
+
+    <article class="feature-card">
+
+        <span class="feature-icon violet" aria-hidden="true">
+            ◇
+        </span>
+
+        <h2 class="feature-title">Challenges</h2>
+
+        <p class="feature-description">
+            Choose a daily plan or a recurring practice.
+            Build consistency through meaningful challenges.
+        </p>
+
+        <a class="feature-link" href="{% url 'signup' %}">
+            Find your challenge <span aria-hidden="true">→</span>
+        </a>
+
+    </article>
+
+
+    <!-- Progress Tracking -->
+
+    <article class="feature-card">
+
+        <span class="feature-icon green" aria-hidden="true">
+            ↗
+        </span>
+
+        <h2 class="feature-title">Progress tracking</h2>
+
+        <p class="feature-description">
+            Review your completion history
+            and learn from your patterns.
+        </p>
+
+        <a class="feature-link" href="{% url 'signup' %}">
+            See your progress <span aria-hidden="true">→</span>
+        </a>
+
+    </article>
+
+
+    <!-- Calendar View -->
+
+    <article class="feature-card">
+
+        <span class="feature-icon orange" aria-hidden="true">
+            ◎
+        </span>
+
+        <h2 class="feature-title">Calendar view</h2>
+
+        <p class="feature-description">
+            View your scheduled tasks and completion
+            history across the month.
+        </p>
+
+        <a class="feature-link" href="{% url 'signup' %}">
+            Explore the calendar <span aria-hidden="true">→</span>
+        </a>
+
+    </article>
+
+
+    <!-- Focus by Date -->
+
+    <article class="feature-card">
+
+        <span class="feature-icon blue" aria-hidden="true">
+            ⌖
+        </span>
+
+        <h2 class="feature-title">Focus by date</h2>
+
+        <p class="feature-description">
+            Plan future tasks, review previous days,
+            and focus on completing today's activities.
+        </p>
+
+        <a class="feature-link" href="{% url 'signup' %}">
+            Get organized <span aria-hidden="true">→</span>
+        </a>
+
+    </article>
+
+
+    <!-- Workspace Personalization -->
+
+    <article class="feature-card">
+
+        <span class="feature-icon green" aria-hidden="true">
+            ⌁
+        </span>
+
+        <h2 class="feature-title">Your own rhythm</h2>
+
+        <p class="feature-description">
+            Choose a light or dark workspace
+            and make the space feel comfortable.
+        </p>
+
+        <a class="feature-link" href="{% url 'signup' %}">
+            Make it yours <span aria-hidden="true">→</span>
+        </a>
+
+    </article>
+
+</section>
+
+
+<!-- ==================== CALL TO ACTION ==================== -->
+
+<section class="marketing-cta" aria-labelledby="features-cta-title">
+
+    <h2 id="features-cta-title">
+        Ready for a fresh start?
+    </h2>
+
+    <a class="button primary" href="{% url 'signup' %}">
+        Get started — it's free <span aria-hidden="true">→</span>
+    </a>
+
+</section>
+
+{% endblock %}

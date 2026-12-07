@@ -1,0 +1,180 @@
+{% extends 'marketing/base.html' %}
+
+{% block title %}Pricing · TaskForge{% endblock %}
+
+{% block marketing_content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="marketing-heading" aria-labelledby="pricing-title">
+
+    <span class="eyebrow">PRICING</span>
+
+    <h1 id="pricing-title">
+        Simple, transparent<br>
+        <em>plans for your progress.</em>
+    </h1>
+
+    <p>
+        Start with the essentials and build a routine
+        that works for you.
+    </p>
+
+</section>
+
+
+<!-- ==================== PRICING GRID ==================== -->
+
+<section class="pricing-grid" aria-label="TaskForge pricing options">
+
+    <!-- ==================== STARTER PLAN ==================== -->
+
+    <article class="price-card">
+
+        <span class="eyebrow">STARTER</span>
+
+        <h2>Free</h2>
+
+        <p>For a fresh start.</p>
+
+        <div class="price">
+            ₹0 <small>/ month</small>
+        </div>
+
+        <ul class="price-features">
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                Daily task planning
+            </li>
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                Join challenges
+            </li>
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                Calendar and progress
+            </li>
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                Light and dark themes
+            </li>
+
+        </ul>
+
+        <a class="button secondary" href="{% url 'signup' %}">
+            Get started free
+        </a>
+
+    </article>
+
+
+    <!-- ==================== PLUS PLAN ==================== -->
+
+    <article class="price-card featured-price">
+
+        <span class="popular-tag">
+            COMING LATER
+        </span>
+
+        <span class="eyebrow">
+            MORE ROOM TO GROW
+        </span>
+
+        <h2>Plus</h2>
+
+        <p>For your next chapter.</p>
+
+        <div class="price">
+            Soon <small>details to come</small>
+        </div>
+
+        <ul class="price-features" aria-label="Planned Plus features">
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                Everything in Starter
+            </li>
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                More challenge tools
+            </li>
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                Deeper progress insights
+            </li>
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                More ways to customize
+            </li>
+
+        </ul>
+
+        <a class="button primary" href="{% url 'signup' %}">
+            Start with TaskForge
+        </a>
+
+    </article>
+
+
+    <!-- ==================== COMMUNITY CHALLENGES ==================== -->
+
+    <article class="price-card">
+
+        <span class="eyebrow">COMMUNITY</span>
+
+        <h2>Challenges</h2>
+
+        <p>Grow with a little structure.</p>
+
+        <div class="price">
+            Free <small>to join</small>
+        </div>
+
+        <ul class="price-features">
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                Daily plan challenges
+            </li>
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                Recurring practices
+            </li>
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                Per-day completion tracking
+            </li>
+
+            <li>
+                <span aria-hidden="true">✓</span>
+                Your own challenge calendar
+            </li>
+
+        </ul>
+
+        <a class="button secondary" href="{% url 'signup' %}">
+            Explore challenges
+        </a>
+
+    </article>
+
+</section>
+
+
+<!-- ==================== PRICING NOTE ==================== -->
+
+<p class="pricing-note">
+    TaskForge is currently free to use.
+    Paid plans are not available yet.
+</p>
+
+{% endblock %}

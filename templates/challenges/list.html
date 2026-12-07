@@ -1,0 +1,369 @@
+{% extends 'base.html' %}
+
+{% block title %}Challenges · TaskForge{% endblock %}
+
+{% block crumb %}Challenges{% endblock %}
+
+{% block content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="page-heading">
+
+    <div>
+
+        <div class="eyebrow">
+            GROW TOGETHER
+        </div>
+
+        <h1>
+            Challenges<span class="heading-period">.</span>
+        </h1>
+
+        <p class="page-sub">
+            A little structure goes a long way.
+            Find a challenge that moves you.
+        </p>
+
+    </div>
+
+    <div class="heading-actions">
+
+        <span class="challenge-total">
+            {{ challenges|length }}
+            <span>challenge{{ challenges|length|pluralize }}</span>
+        </span>
+
+        <a
+            class="button primary"
+            href="{% url 'challenges:create' %}"
+        >
+            ＋ Create challenge
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ==================== CHALLENGE LAYOUT ==================== -->
+
+<div class="challenge-layout">
+
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+
+    <aside class="date-rail challenge-rail">
+
+        <div class="rail-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    EXPLORE
+                </span>
+
+                <h2>All challenges</h2>
+
+            </div>
+
+            <span class="calendar-icon" aria-hidden="true">
+                ◇
+            </span>
+
+        </div>
+
+        <p class="rail-description">
+            Pick a path, show up each day,
+            and see how far you can go.
+        </p>
+
+        <div class="rail-motto">
+
+            <span aria-hidden="true">✳</span>
+
+            <p>
+                Consistency is<br>
+                a superpower.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==================== CHALLENGE CONTENT ==================== -->
+
+    <section class="challenge-content">
+
+        <!-- Challenge Filters -->
+
+        <div class="challenge-filterbar">
+
+            <nav aria-label="Challenge filters">
+
+                <a
+                    class="{% if scope == 'popular' %}active{% endif %}"
+                    href="{% url 'challenges:list' %}"
+                    {% if scope == 'popular' %}aria-current="page"{% endif %}
+                >Most joined <span>{{ popular_count }}</span></a>
+
+                {% if user.is_authenticated %}
+
+                <a
+                    class="{% if scope == 'all' %}active{% endif %}"
+                    href="?scope=all"
+                    {% if scope == 'all' %}
+                        aria-current="page"
+                    {% endif %}
+                >
+                    All challenges
+                    <span>{{ all_count }}</span>
+                </a>
+
+                <a
+                    class="{% if scope == 'joined' %}active{% endif %}"
+                    href="?scope=joined"
+                    {% if scope == 'joined' %}
+                        aria-current="page"
+                    {% endif %}
+                >
+                    Joined
+                    <span>{{ joined_count }}</span>
+                </a>
+
+                <a
+                    class="{% if scope == 'created' %}active{% endif %}"
+                    href="?scope=created"
+                    {% if scope == 'created' %}
+                        aria-current="page"
+                    {% endif %}
+                >
+                    Created by me
+                    <span>{{ created_count }}</span>
+                </a>
+
+                {% endif %}
+
+            </nav>
+
+            <a
+                class="button secondary"
+                href="{% url 'tasks:search' %}?q="
+            >
+                <span aria-hidden="true">⌕</span>
+                &nbsp;Find a challenge
+            </a>
+
+        </div>
+
+
+        <!-- Collection Heading -->
+
+        <div class="challenge-intro">
+
+            <span class="section-kicker">
+
+                {% if not user.is_authenticated %}
+                    MOST JOINED
+                {% elif scope == 'popular' %}
+                    COMMUNITY FAVORITES
+                {% elif scope == 'joined' %}
+
+                    YOUR CHALLENGES
+
+                {% elif scope == 'created' %}
+
+                    YOUR CREATIONS
+
+                {% else %}
+
+                    THE COLLECTION
+
+                {% endif %}
+
+            </span>
+
+            <span class="sort-label">
+
+                {% if user.is_authenticated %}
+                    Ranked by real participants
+                {% else %}
+                    Join a community challenge and build momentum together
+                {% endif %}
+
+                <i aria-hidden="true">✳</i>
+
+            </span>
+
+        </div>
+
+
+        <!-- ==================== CHALLENGE GRID ==================== -->
+
+        <div class="challenge-grid" id="challenge-grid">
+
+            {% for challenge in challenges %}
+
+                <article
+                    class="challenge-card {% cycle 'tone-indigo' 'tone-violet' 'tone-green' %}"
+                    data-challenge-id="{{ challenge.pk }}"
+                    data-challenge-type="{{ challenge.challenge_type }}"
+                >
+
+                    <!-- Card Header -->
+
+                    <div class="challenge-card-top">
+
+                        <span class="challenge-type">
+
+                            {% if challenge.challenge_type == 'DAILY_PLAN' %}
+
+                                ✳ &nbsp;DAILY PLAN
+
+                            {% elif challenge.challenge_type == 'RECURRING' %}
+
+                                ↻ &nbsp;RECURRING
+
+                            {% else %}
+
+                                CHALLENGE
+
+                            {% endif %}
+
+                        </span>
+
+                        <span class="card-arrow" aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <!-- Challenge Information -->
+
+                    <h2>{{ challenge.name }}</h2>
+
+                    <p>
+                        {{ challenge.description|default:"A daily practice to help you build real momentum." }}
+                    </p>
+
+
+                    <!-- Challenge Statistics -->
+
+                    <div class="challenge-stats">
+
+                        <span>
+                            ▦ &nbsp;{{ challenge.duration }}
+                            day{{ challenge.duration|pluralize }}
+                        </span>
+
+                        <span>
+                            ♧ &nbsp;{{ challenge.participant_count }}
+                            joined
+                        </span>
+
+                        <span>
+                            ☷ &nbsp;{{ challenge.task_count }}
+                            task{{ challenge.task_count|pluralize }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- Challenge Details Link -->
+
+                    <a
+                        class="button challenge-view"
+                        href="{% url 'challenges:detail' challenge.pk %}"
+                        aria-label="View challenge: {{ challenge.name }}"
+                    >
+
+                        View challenge
+
+                        <span aria-hidden="true">→</span>
+
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <!-- ==================== EMPTY STATE ==================== -->
+
+                <div class="empty-state challenge-empty">
+
+                    <div class="empty-art" aria-hidden="true">
+                        ◇
+                    </div>
+
+                    {% if scope == 'joined' %}
+
+                        <strong>
+                            You haven't joined any challenges yet.
+                        </strong>
+
+                        <p>
+                            Explore available challenges and
+                            find one that interests you.
+                        </p>
+
+                        <a
+                            class="button secondary"
+                            href="{% url 'challenges:list' %}"
+                        >
+                            Explore challenges →
+                        </a>
+
+                    {% elif scope == 'created' %}
+
+                        <strong>
+                            You haven't created any challenges yet.
+                        </strong>
+
+                        <p>
+                            Create your first challenge and
+                            start building a routine.
+                        </p>
+
+                        <a
+                            class="button primary"
+                            href="{% url 'challenges:create' %}"
+                        >
+                            Create challenge →
+                        </a>
+
+                    {% else %}
+
+                        <strong>Your next chapter starts here.</strong>
+                        {% if user.is_authenticated %}
+                            <p>Create a challenge or check back as the community adds new goals.</p>
+                            <a class="button primary" href="{% url 'challenges:create' %}">Create a challenge</a>
+                        {% else %}
+                            <p>Sign up to be ready when new community challenges open.</p>
+                            <a class="button primary" href="{% url 'signup' %}">Create your free account</a>
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Collection Footer -->
+
+        {% if challenges %}
+
+            <p class="collection-note">
+                Good things take time. Pick one, and show up.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

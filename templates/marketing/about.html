@@ -1,0 +1,150 @@
+{% extends 'marketing/base.html' %}
+
+{% block title %}About · TaskForge{% endblock %}
+
+{% block marketing_content %}
+
+<!-- ==================== ABOUT HERO ==================== -->
+
+<section class="about-hero" aria-labelledby="about-title">
+
+    <div class="about-hero-content">
+
+        <span class="eyebrow">
+            ABOUT TASKFORGE
+        </span>
+
+        <h1 id="about-title">
+            Small steps.<br>
+            <em>Big progress.</em>
+        </h1>
+
+        <p>
+            TaskForge is a focused space for building better habits—one
+            daily task, one honest check-in, and one meaningful challenge
+            at a time.
+        </p>
+
+        <p>
+            We believe consistency matters more than perfect plans.
+            Your calendar and progress tell the story of the work
+            you chose to show up for.
+        </p>
+
+        <a class="button primary" href="{% url 'signup' %}">
+            Build your rhythm <span aria-hidden="true">→</span>
+        </a>
+
+    </div>
+
+    <!-- Hero Artwork -->
+
+    <div class="about-art">
+
+        <div class="about-orbit" aria-hidden="true">
+            ✳
+        </div>
+
+        <div class="about-stat">
+
+            <strong>1</strong>
+
+            <span>small step today</span>
+
+        </div>
+
+        <div class="about-stat second">
+
+            <strong aria-label="Infinite">∞</strong>
+
+            <span>ways to grow</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================== TASKFORGE VALUES ==================== -->
+
+<section class="values-grid" aria-label="Our core values">
+
+    <!-- People First -->
+
+    <article class="value-card">
+
+        <span class="value-icon" aria-hidden="true">
+            ♡
+        </span>
+
+        <strong class="value-title">
+            People first
+        </strong>
+
+        <p class="value-description">
+            Make the tools useful and respectful.
+        </p>
+
+    </article>
+
+
+    <!-- Progress Over Perfection -->
+
+    <article class="value-card">
+
+        <span class="value-icon" aria-hidden="true">
+            ◈
+        </span>
+
+        <strong class="value-title">
+            Progress over perfection
+        </strong>
+
+        <p class="value-description">
+            Let small wins count.
+        </p>
+
+    </article>
+
+
+    <!-- Grow Together -->
+
+    <article class="value-card">
+
+        <span class="value-icon" aria-hidden="true">
+            ◇
+        </span>
+
+        <strong class="value-title">
+            Grow together
+        </strong>
+
+        <p class="value-description">
+            Build momentum through shared challenges.
+        </p>
+
+    </article>
+
+
+    <!-- Keep It Focused -->
+
+    <article class="value-card">
+
+        <span class="value-icon" aria-hidden="true">
+            ⌖
+        </span>
+
+        <strong class="value-title">
+            Keep it focused
+        </strong>
+
+        <p class="value-description">
+            Give attention to what matters today.
+        </p>
+
+    </article>
+
+</section>
+
+{% endblock %}

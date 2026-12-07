@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="theme-color"
+        id="theme-color"
+        content="#f7f8fc"
+    >
+
+    <title>{% block title %}TaskForge{% endblock %}</title>
+
+    <meta
+        name="description"
+        content="{% block meta_description %}Build better habits, complete daily tasks, and tackle meaningful challenges with TaskForge.{% endblock %}"
+    >
+
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TaskForge">
+    <meta property="og:title" content="{% block social_title %}TaskForge | Small steps. Big progress.{% endblock %}">
+    <meta property="og:description" content="{% block social_description %}Build better habits, complete daily tasks, and tackle meaningful challenges with TaskForge.{% endblock %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/taskforge-share.png' %}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}TaskForge | Small steps. Big progress.{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Build better habits and make steady progress with TaskForge.{% endblock %}">
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/taskforge-share.png' %}">
+
+    <meta
+        name="robots"
+        content="{% block robots %}noindex, nofollow{% endblock %}"
+    >
+
+    {% block seo %}{% endblock %}
+
+    <!-- Favicon -->
+
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="{% static 'images/favicon.svg' %}"
+    >
+
+    <!-- Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Global Stylesheets -->
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/overrides.css' %}">
+
+    <!-- Page-specific Stylesheets -->
+
+    {% block extra_css %}{% endblock %}
+
+    {% block extra_head %}{% endblock %}
+
+</head>
+
+<body
+    class="{% block body_class %}{% endblock %}"
+    data-saved-theme="{{ user.profile.theme|default:'light' }}"
+    data-authenticated="{{ user.is_authenticated|yesno:'true,false' }}"
+>
+
+    {% if user.is_authenticated %}
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="{% url 'tasks:dashboard' %}"><span class="brand-mark">✳</span><span>TaskForge</span></a>
+            <div class="side-label">WORKSPACE</div>
+            <a class="side-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'tasks:dashboard' %}"><span>▦</span>Dashboard</a>
+            <a class="side-link {% if request.resolver_match.url_name == 'daily' or request.resolver_match.url_name == 'daily_date' %}active{% endif %}" href="{% url 'tasks:daily' %}"><span>✓</span>Daily tasks</a>
+            <a class="side-link {% if request.resolver_match.app_name == 'challenges' %}active{% endif %}" href="{% url 'challenges:list' %}"><span>◇</span>Challenges</a>
+            <a class="side-link {% if request.resolver_match.url_name == 'calendar' %}active{% endif %}" href="{% url 'tasks:calendar' %}"><span>▦</span>Calendar</a>
+            <a class="side-link {% if request.resolver_match.url_name == 'progress' %}active{% endif %}" href="{% url 'tasks:progress' %}"><span>↗</span>Progress</a>
+            <div class="side-label challenge-label">YOUR CHALLENGES <span>·</span></div>
+            {% if user.joined_challenges.all %}
+            {% for item in user.joined_challenges.all|slice:":5" %}
+            <a class="side-link side-challenge" href="{% url 'challenges:detail' item.pk %}"><i></i>{{ item.name }}</a>
+            {% endfor %}
+            {% else %}
+            <p class="side-empty">Join a challenge to see it here.</p>
+            {% endif %}
+            <div class="sidebar-spacer"></div>
+            <a class="side-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}" href="{% url 'tasks:profile' %}"><span>♙</span>Profile</a>
+            <a class="side-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}" href="{% url 'tasks:settings' %}"><span>⚙</span>Settings</a>
+            <div class="sidebar-bottom">
+                <div class="avatar">{{ user.profile.full_name|default:user.username|slice:":1"|upper }}</div>
+                <div class="user-info"><strong>{{ user.profile.full_name|default:user.username }}</strong><span>Personal workspace</span></div>
+                <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="icon-button" aria-label="Sign out" title="Sign out">↗</button></form>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <div class="crumb">Workspace <span>/</span> {% block crumb %}Daily tasks{% endblock %}</div>
+                <form class="global-search" action="{% url 'tasks:search' %}" method="get"><span>⌕</span><input type="search" name="q" placeholder="Search tasks, challenges…" aria-label="Search tasks and challenges" value="{% if query %}{{ query }}{% endif %}"></form>
+                <div class="top-actions">
+                    <button class="theme-toggle" type="button" aria-label="Toggle dark theme" title="Toggle theme">◐</button>
+                    <span class="today-chip"><i></i> {{ today|date:"D, M j" }}</span>
+                    <div class="avatar avatar-small">{{ user.profile.full_name|default:user.username|slice:":1"|upper }}</div>
+                </div>
+            </header>
+            {% if messages %}<div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% else %}
+        <main class="{% if request.resolver_match.app_name == 'challenges' %}public-challenge-main{% else %}public-empty-main{% endif %}">
+    {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if user.is_authenticated %}
+        </div>
+    {% else %}
+        </main>
+    {% block auth_content %}{% endblock %}
+    {% block public_content %}{% endblock %}
+    {% endif %}
+
+    <!-- Global JavaScript -->
+
+    <script
+        src="{% static 'js/main.js' %}"
+        defer
+    ></script>
+
+    <!-- Page-specific JavaScript -->
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

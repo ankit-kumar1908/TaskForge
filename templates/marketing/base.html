@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block body_class %}marketing-public-page{% endblock %}
+
+{% block public_content %}
+
+<div class="marketing-site" id="marketing-site">
+
+    <!-- ==================== HEADER ==================== -->
+
+    <header class="marketing-header">
+
+        <!-- Brand -->
+
+        <a class="brand" href="{% url 'tasks:home' %}">
+
+            <span class="brand-mark" aria-hidden="true">🔥</span>
+
+            <span>TaskForge</span>
+
+        </a>
+
+
+        <!-- Main Navigation -->
+
+        <nav class="marketing-nav" aria-label="Main navigation">
+
+            <a
+                href="{% url 'tasks:home' %}"
+                class="{% if request.resolver_match.view_name == 'tasks:home' %}active{% endif %}"
+            >
+                Home
+            </a>
+
+            <a
+                href="{% url 'tasks:features' %}"
+                class="{% if request.resolver_match.view_name == 'tasks:features' %}active{% endif %}"
+            >
+                Features
+            </a>
+
+            <a
+                href="{% url 'tasks:how_it_works' %}"
+                class="{% if request.resolver_match.view_name == 'tasks:how_it_works' %}active{% endif %}"
+            >
+                How it works
+            </a>
+
+            <a
+                href="{% url 'challenges:list' %}"
+                class="{% if request.resolver_match.namespace == 'challenges' %}active{% endif %}"
+            >
+                Challenges
+            </a>
+
+            <a
+                href="{% url 'tasks:pricing' %}"
+                class="{% if request.resolver_match.view_name == 'tasks:pricing' %}active{% endif %}"
+            >
+                Pricing
+            </a>
+
+            <a
+                href="{% url 'tasks:about' %}"
+                class="{% if request.resolver_match.view_name == 'tasks:about' %}active{% endif %}"
+            >
+                About
+            </a>
+
+        </nav>
+
+
+        <!-- Header Actions -->
+
+        <div class="marketing-actions">
+
+            <button
+                class="theme-toggle"
+                id="marketing-theme-toggle"
+                type="button"
+                aria-label="Toggle theme"
+                title="Toggle theme"
+            >
+                <span aria-hidden="true">◐</span>
+            </button>
+
+            <a
+                class="button secondary"
+                href="{% url 'login' %}"
+            >
+                Log in
+            </a>
+
+            <a
+                class="button primary"
+                href="{% url 'signup' %}"
+            >
+                Sign up
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+
+    <main class="marketing-main" id="marketing-main">
+
+        {% block marketing_content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- ==================== FOOTER ==================== -->
+
+    <footer class="marketing-footer">
+
+        <!-- Footer Brand -->
+
+        <a class="brand" href="{% url 'tasks:home' %}">
+
+            <span class="brand-mark" aria-hidden="true">🔥</span>
+
+            <span>TaskForge</span>
+
+        </a>
+
+
+        <!-- Footer Tagline -->
+
+        <span class="marketing-footer-tagline">
+            Small steps. Big progress.
+        </span>
+
+
+        <!-- Footer Navigation -->
+
+        <nav
+            class="marketing-footer-nav"
+            aria-label="Footer navigation"
+        >
+
+            <a href="{% url 'tasks:features' %}">
+                Features
+            </a>
+
+            <a href="{% url 'tasks:about' %}">
+                About
+            </a>
+
+            <a href="{% url 'signup' %}">
+                Get started
+            </a>
+
+        </nav>
+
+    </footer>
+
+</div>
+
+{% endblock %}

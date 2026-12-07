@@ -1,0 +1,365 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard · TaskForge{% endblock %}
+
+{% block crumb %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="page-heading dashboard-heading">
+    <div>
+        <div class="eyebrow">
+            {{ today|date:"l"|upper }} MOMENTUM
+        </div>
+
+        <h1>
+            Welcome back, {{ user.profile.full_name|default:user.username }}!
+            <span class="wave" aria-hidden="true">✳</span>
+        </h1>
+
+        <p class="page-sub">
+            Here's your progress for today. Keep showing up.
+        </p>
+    </div>
+
+    <span class="date-pill">
+        {{ today|date:"D, M j, Y" }}
+    </span>
+</section>
+
+<!-- ==================== DASHBOARD STATISTICS ==================== -->
+
+<section class="stat-grid" aria-label="Dashboard statistics">
+
+    <!-- Today's Tasks -->
+
+    <article class="stat-card">
+        <div class="stat-caption">Today's tasks</div>
+
+        <div class="stat-main">
+            <strong>{{ complete }} <i>/ {{ total }}</i></strong>
+
+            <span class="stat-icon success-icon" aria-hidden="true">
+                ✓
+            </span>
+        </div>
+
+        <div class="stat-foot">
+            {{ percent }}% completed today
+        </div>
+
+        <div
+            class="stat-bar"
+            role="progressbar"
+            aria-label="Today's task completion"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="{{ percent }}"
+        >
+            <i
+                class="bar-green"
+                data-progress="{{ percent }}"
+                aria-hidden="true"
+            ></i>
+        </div>
+    </article>
+
+    <!-- Active Challenges -->
+
+    <article class="stat-card">
+        <div class="stat-caption">Active challenges</div>
+
+        <div class="stat-main">
+            <strong>{{ challenges|length }}</strong>
+
+            <span class="stat-icon violet-icon" aria-hidden="true">
+                ◇
+            </span>
+        </div>
+
+        <div class="stat-foot">
+            {% if challenges %}
+                Keep your momentum going
+            {% else %}
+                No active challenges yet
+            {% endif %}
+        </div>
+
+        <div class="stat-bar" aria-hidden="true">
+            <i class="bar-violet"></i>
+        </div>
+    </article>
+
+    <!-- Daily Progress -->
+
+    <article class="stat-card">
+        <div class="stat-caption">Daily progress</div>
+
+        <div class="stat-main">
+            <strong>{{ percent }}%</strong>
+
+            <span class="sparkline" aria-hidden="true">⌁</span>
+        </div>
+
+        <div class="stat-foot">
+            {{ complete }} task{{ complete|pluralize }} finished today
+        </div>
+
+        <div
+            class="stat-bar"
+            role="progressbar"
+            aria-label="Daily progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="{{ percent }}"
+        >
+            <i
+                class="bar-violet"
+                data-progress="{{ percent }}"
+                aria-hidden="true"
+            ></i>
+        </div>
+    </article>
+
+    <!-- Current Streak -->
+
+    <article class="stat-card">
+        <div class="stat-caption">Current streak</div>
+
+        <div class="stat-main">
+            <strong>{{ streak }}</strong>
+
+            <span class="stat-icon fire-icon" aria-hidden="true">
+                ✳
+            </span>
+        </div>
+
+        <div class="stat-foot">
+            Consecutive days with every task done
+        </div>
+
+        <div class="stat-bar" aria-hidden="true">
+            <i class="bar-orange"></i>
+        </div>
+    </article>
+
+</section>
+
+<!-- ==================== DASHBOARD PANELS ==================== -->
+
+<section class="dashboard-grid" aria-label="Dashboard overview">
+
+    <!-- ==================== TODAY'S TASKS ==================== -->
+
+    <article
+        class="dashboard-panel today-panel"
+        aria-labelledby="today-tasks-title"
+    >
+        <div class="panel-heading">
+            <div>
+                <h3 id="today-tasks-title">Today's tasks</h3>
+                <span>One step at a time.</span>
+            </div>
+
+            <a class="text-link" href="{% url 'tasks:daily' %}">
+                View all <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        {% for task in tasks %}
+
+            <div class="dash-task{% if task.is_completed %} completed{% endif %}">
+
+                <span class="dash-check" aria-hidden="true">
+                    {% if task.is_completed %}
+                        ✓
+                    {% else %}
+                        ○
+                    {% endif %}
+                </span>
+
+                <div>
+                    <strong>{{ task.title }}</strong>
+
+                    <small>
+                        {% if task.is_completed %}
+                            Completed
+                        {% else %}
+                            On your list
+                        {% endif %}
+                    </small>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="dashboard-empty">
+                <span aria-hidden="true">✳</span>
+
+                <strong>Your day is a blank page.</strong>
+
+                <p>Add one small task to get started.</p>
+            </div>
+
+        {% endfor %}
+
+        <a
+            class="button primary dashboard-add"
+            href="{% url 'tasks:add' %}?date={{ today|date:'Y-m-d' }}"
+        >
+            <span aria-hidden="true">＋</span>
+            Add a task
+        </a>
+
+    </article>
+
+    <!-- ==================== ACTIVE CHALLENGES ==================== -->
+
+    <article
+        class="dashboard-panel active-panel"
+        aria-labelledby="active-challenges-title"
+    >
+        <div class="panel-heading">
+            <div>
+                <h3 id="active-challenges-title">Active challenges</h3>
+                <span>A little consistency goes a long way.</span>
+            </div>
+
+            <a class="text-link" href="{% url 'challenges:list' %}">
+                View all <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        {% for challenge in challenges %}
+
+            {% widthratio challenge.done_count challenge.task_count 100 as challenge_percent %}
+
+            <a
+                class="active-challenge"
+                href="{% url 'challenges:detail' challenge.pk %}"
+            >
+                <div class="challenge-symbol" aria-hidden="true">
+                    {% if challenge.challenge_type == 'DAILY_PLAN' %}
+                        ⌘
+                    {% else %}
+                        ↻
+                    {% endif %}
+                </div>
+
+                <div class="active-challenge-copy">
+
+                    <div class="active-challenge-title">
+                        <strong>{{ challenge.name }}</strong>
+
+                        <span class="type-chip">
+                            {{ challenge.get_challenge_type_display }}
+                        </span>
+                    </div>
+
+                    <div
+                        class="progress-track"
+                        role="progressbar"
+                        aria-label="{{ challenge.name }} progress"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="{{ challenge_percent|default:'0' }}"
+                    >
+                        <i
+                            data-progress="{{ challenge_percent|default:'0' }}"
+                            aria-hidden="true"
+                        ></i>
+                    </div>
+
+                    <small>
+                        {{ challenge.done_count }} / {{ challenge.task_count }}
+                        tasks completed
+
+                        <span>
+                            · {{ challenge_percent|default:"0" }}%
+                        </span>
+                    </small>
+
+                </div>
+            </a>
+
+        {% empty %}
+
+            <div class="dashboard-empty">
+                <span aria-hidden="true">◇</span>
+
+                <strong>Your next chapter awaits.</strong>
+
+                <p>Explore a challenge and build a new routine.</p>
+            </div>
+
+        {% endfor %}
+
+    </article>
+
+    <!-- ==================== WEEKLY PROGRESS ==================== -->
+
+    <article
+        class="dashboard-panel week-panel"
+        aria-labelledby="weekly-progress-title"
+    >
+        <div class="panel-heading">
+            <div>
+                <h3 id="weekly-progress-title">Your week</h3>
+                <span>Daily completion at a glance.</span>
+            </div>
+
+            <span class="date-pill">7 days</span>
+        </div>
+
+        <div class="week-chart">
+
+            {% for day in week %}
+
+                <div
+                    class="week-column{% if day.date == today %} is-today{% endif %}"
+                    role="img"
+                    aria-label="{{ day.date|date:'l, F j' }}: {{ day.percent }} percent completed"
+                    title="{{ day.date|date:'F j, Y' }}"
+                >
+                    <div class="week-value" aria-hidden="true">
+                        {{ day.percent }}%
+                    </div>
+
+                    <div class="week-bar-wrap" aria-hidden="true">
+                        <i data-progress-height="{{ day.percent }}"></i>
+                    </div>
+
+                    <span aria-hidden="true">
+                        {{ day.date|date:"D" }}
+                    </span>
+                </div>
+
+            {% empty %}
+
+                <div class="dashboard-empty">
+                    <span aria-hidden="true">⌁</span>
+
+                    <strong>No progress data yet.</strong>
+
+                    <p>Your daily progress will appear here.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </article>
+
+</section>
+
+<!-- ==================== DASHBOARD FOOTER ==================== -->
+
+<p class="dashboard-signoff">
+    <span aria-hidden="true">✳</span>
+    &nbsp; Progress, not perfection.
+</p>
+
+{% endblock %}

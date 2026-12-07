@@ -1,0 +1,459 @@
+{% extends 'base.html' %}
+
+{% block title %}Daily tasks · TaskForge{% endblock %}
+
+{% block crumb %}Daily tasks{% endblock %}
+
+{% block content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="page-heading">
+    <div>
+        <div class="eyebrow">YOUR PERSONAL SPACE</div>
+
+        <h1>
+            Daily tasks<span class="heading-period">.</span>
+        </h1>
+
+        <p class="page-sub">
+            Small steps add up. Keep your focus on what matters.
+        </p>
+    </div>
+
+    <div class="heading-actions">
+        <span class="date-pill">
+            {{ selected|date:"F j, Y" }}
+        </span>
+
+        <a
+            class="button primary"
+            href="{% url 'tasks:add' %}?date={{ selected|date:'Y-m-d' }}"
+        >
+            <span aria-hidden="true">＋</span>
+            Add task
+        </a>
+    </div>
+</section>
+
+<!-- ==================== DAILY WORKSPACE ==================== -->
+
+<div class="workspace-grid">
+
+    <!-- ==================== DATE SIDEBAR ==================== -->
+
+    <aside class="date-rail" aria-labelledby="date-rail-title">
+
+        <div class="rail-heading">
+            <div>
+                <span class="eyebrow">YOUR SCHEDULE</span>
+                <h2 id="date-rail-title">Dates</h2>
+            </div>
+
+            <span class="calendar-icon" aria-hidden="true">▦</span>
+        </div>
+
+        <div class="date-list">
+
+            {% for item in dates %}
+
+                <a
+                    class="date-item{% if item == selected %} selected{% endif %}{% if item == today %} is-today{% endif %}"
+                    href="{% url 'tasks:daily_date' item|date:'Y-m-d' %}"
+                    aria-label="{{ item|date:'l, F j, Y' }}{% if item == today %}, today{% endif %}"
+                    {% if item == selected %}
+                        aria-current="page"
+                    {% endif %}
+                >
+                    <span class="date-weekday">
+                        {{ item|date:"D" }}
+                    </span>
+
+                    <span class="date-day">
+                        {{ item|date:"d" }}
+                    </span>
+
+                    <span class="date-month">
+                        {{ item|date:"M" }}
+                    </span>
+
+                    {% if item == today %}
+                        <span class="today-dot" aria-hidden="true"></span>
+                    {% endif %}
+                </a>
+
+            {% empty %}
+
+                <p class="side-empty">No dates available.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <a class="rail-today" href="{% url 'tasks:daily' %}">
+            <span aria-hidden="true">←</span>
+            Jump to today
+        </a>
+
+        <div class="rail-motto">
+            <span aria-hidden="true">✳</span>
+
+            <p>
+                One thing at a time.<br>
+                You've got this.
+            </p>
+        </div>
+
+    </aside>
+
+    <!-- ==================== SELECTED DAY ==================== -->
+
+    <section class="day-column" aria-labelledby="selected-day-title">
+
+        <!-- Day Navigation -->
+
+        <div class="day-top">
+
+            <div class="day-nav">
+
+                <a
+                    href="{% url 'tasks:daily_date' previous|date:'Y-m-d' %}"
+                    aria-label="Previous day"
+                    title="Previous day"
+                >
+                    ←
+                </a>
+
+                <div>
+                    <span class="day-name">
+                        {{ selected|date:"l" }}
+                    </span>
+
+                    <h2 id="selected-day-title">
+                        {{ selected|date:"F j" }}<span>, {{ selected|date:"Y" }}</span>
+                    </h2>
+                </div>
+
+                <a
+                    href="{% url 'tasks:daily_date' next|date:'Y-m-d' %}"
+                    aria-label="Next day"
+                    title="Next day"
+                >
+                    →
+                </a>
+
+            </div>
+
+            <!-- Daily Progress -->
+
+            <div class="progress-summary">
+
+                <span>
+                    {{ complete }} <i>/</i> {{ total }} done
+                </span>
+
+                <div
+                    class="mini-track"
+                    role="progressbar"
+                    aria-label="Daily task completion"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="{{ percent }}"
+                >
+                    <i
+                        data-progress="{{ percent }}"
+                        aria-hidden="true"
+                    ></i>
+                </div>
+
+                <strong>{{ percent }}%</strong>
+
+            </div>
+
+        </div>
+
+        <!-- ==================== TASK PANEL ==================== -->
+
+        <div class="task-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Your focus list</h3>
+
+                    <span>
+                        {% if selected == today %}
+                            The day is yours to shape.
+                        {% elif selected < today %}
+                            A look back at {{ selected|date:"l" }}.
+                        {% else %}
+                            Plan ahead for {{ selected|date:"l" }}.
+                        {% endif %}
+                    </span>
+                </div>
+
+                <span class="task-count">
+                    {{ total }} task{{ total|pluralize }}
+                </span>
+
+            </div>
+
+            <!-- ==================== TASK LIST ==================== -->
+
+            {% for task in tasks %}
+
+                <article
+                    class="task-row{% if task.is_completed %} completed{% endif %}"
+                    data-task-id="{{ task.pk }}"
+                >
+
+                    <!-- Task Completion -->
+
+                    {% if task.can_complete %}
+
+                        <form
+                            method="post"
+                            action="{% url 'tasks:toggle' task.pk %}"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                class="check-button"
+                                type="submit"
+                                aria-label="Completion status for {{ task.title }}"
+                                aria-pressed="{% if task.is_completed %}true{% else %}false{% endif %}"
+                                title="{% if task.is_completed %}Mark incomplete{% else %}Mark complete{% endif %}"
+                            >
+                                {% if task.is_completed %}
+                                    <span aria-hidden="true">✓</span>
+                                {% endif %}
+                            </button>
+                        </form>
+
+                    {% else %}
+
+                        <span
+                            class="check-button"
+                            role="img"
+                            aria-label="{% if task.is_completed %}Completed{% else %}Not completed{% endif %}. Completion can only be changed today."
+                            title="Completion can only be changed today"
+                        >
+                            {% if task.is_completed %}
+                                ✓
+                            {% endif %}
+                        </span>
+
+                    {% endif %}
+
+                    <!-- Task Information -->
+
+                    <div class="task-copy">
+
+                        <strong>{{ task.title }}</strong>
+
+                        {% if task.description %}
+                            <p>{{ task.description }}</p>
+                        {% endif %}
+
+                        <div class="task-meta">
+
+                            {% if task.category %}
+                                <span>
+                                    {{ task.get_category_display }}
+                                </span>
+                            {% endif %}
+
+                            <span>
+                                {{ task.get_priority_display }} priority
+                            </span>
+
+                            {% if task.estimated_minutes %}
+                                <span>
+                                    {{ task.estimated_minutes }} min
+                                </span>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- Scheduled Time -->
+
+                    {% if task.task_time %}
+                        <span class="task-time">
+                            {{ task.task_time|time:"g:i A" }}
+                        </span>
+                    {% endif %}
+
+                    <!-- Task Actions -->
+
+                    <div class="task-actions">
+
+                        <a
+                            href="{% url 'tasks:edit' task.pk %}"
+                            aria-label="Edit {{ task.title }}"
+                            title="Edit"
+                        >
+                            ↗
+                        </a>
+
+                        <form
+                            method="post"
+                            action="{% url 'tasks:delete' task.pk %}"
+                            onsubmit="return confirm('Delete this task?')"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                aria-label="Delete {{ task.title }}"
+                                title="Delete"
+                            >
+                                ×
+                            </button>
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <!-- Empty State -->
+
+                <div class="empty-state">
+
+                    <div class="empty-art" aria-hidden="true">
+                        ✳
+                    </div>
+
+                    <strong>A clean slate.</strong>
+
+                    <p>
+                        Every good day starts somewhere.<br>
+                        Add your first task below.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+            <!-- ==================== QUICK ADD FORM ==================== -->
+
+            <form
+                method="post"
+                class="add-form"
+                id="quick-add-form"
+                action="{% url 'tasks:daily_date' selected|date:'Y-m-d' %}"
+            >
+
+                {% csrf_token %}
+
+                <!-- Non-field Errors -->
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors" role="alert">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <!-- Hidden Fields -->
+
+                {% for field in form.hidden_fields %}
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="field-error" role="alert">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+                {% endfor %}
+
+                <!-- Task Title -->
+
+                <div class="add-title">
+
+                    <span class="plus-mark" aria-hidden="true">
+                        ＋
+                    </span>
+
+                    <label
+                        class="visually-hidden"
+                        for="{{ form.title.id_for_label }}"
+                    >
+                        Task title
+                    </label>
+
+                    {{ form.title }}
+
+                </div>
+
+                {% for error in form.title.errors %}
+                    <small class="field-error">
+                        {{ error }}
+                    </small>
+                {% endfor %}
+
+                <!-- Task Description -->
+
+                <details
+                    class="add-details"
+                    {% if form.description.errors or form.description.value %}
+                        open
+                    {% endif %}
+                >
+
+                    <summary>＋ Add a note</summary>
+
+                    <label
+                        class="visually-hidden"
+                        for="{{ form.description.id_for_label }}"
+                    >
+                        Task description
+                    </label>
+
+                    {{ form.description }}
+
+                    {% for error in form.description.errors %}
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+
+                </details>
+
+                <!-- Submit Button -->
+
+                <div class="add-submit">
+
+                    <span>
+                        Press the button when you're ready.
+                    </span>
+
+                    <button
+                        class="button primary"
+                        id="quick-add-submit"
+                        type="submit"
+                    >
+                        Add task
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- ==================== DAY FOOTER ==================== -->
+
+        <div class="day-footer">
+            <span aria-hidden="true">✳</span>
+            Progress, not perfection.
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

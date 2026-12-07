@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+
+{% block title %}Create account · TaskForge{% endblock %}
+
+{% block auth_content %}
+
+<main class="auth-page">
+
+    <div class="auth-shell">
+
+        <!-- ==================== AUTH STORY ==================== -->
+
+        <section class="auth-story">
+
+            <a class="brand auth-brand" href="{% url 'login' %}">
+                <span class="brand-mark" aria-hidden="true">✳</span>
+                <span>TaskForge</span>
+            </a>
+
+            <div class="auth-story-copy">
+
+                <span class="eyebrow">YOUR NEXT CHAPTER</span>
+
+                <h1>
+                    Start with<br>
+                    <em>one thing.</em>
+                </h1>
+
+                <p>
+                    A clear mind starts with a small plan.
+                    Make this space your own.
+                </p>
+
+                <!-- Daily Tasks -->
+
+                <div class="auth-benefit">
+                    <span aria-hidden="true">✓</span>
+
+                    <div>
+                        <strong>Your own daily rhythm</strong>
+                        <small>Tasks organized around your day.</small>
+                    </div>
+                </div>
+
+                <!-- Challenges -->
+
+                <div class="auth-benefit">
+                    <span aria-hidden="true">◇</span>
+
+                    <div>
+                        <strong>Room to grow</strong>
+                        <small>Challenges to keep your goals moving.</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ==================== SIGNUP ARTWORK ==================== -->
+
+            <div class="auth-art-card signup-art">
+
+                <div class="auth-art-top">
+                    <span>ONE DAY AT A TIME</span>
+                    <span aria-hidden="true">✳</span>
+                </div>
+
+                <div class="signup-quote">
+                    “Great things are done by a series of small things
+                    brought together.”
+                </div>
+
+                <span class="quote-credit">
+                    A NEW START, EVERY DAY
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- ==================== AUTH FORM ==================== -->
+
+        <section
+            class="auth-form-side"
+            aria-labelledby="signup-title"
+        >
+
+            <!-- Theme Toggle -->
+
+            <button
+                class="theme-toggle auth-theme-toggle"
+                id="auth-theme-toggle"
+                type="button"
+                aria-label="Toggle theme"
+                title="Toggle theme"
+            >
+                <span aria-hidden="true">◐</span>
+            </button>
+
+            <div class="auth-card">
+
+                <div class="eyebrow">CREATE YOUR SPACE</div>
+
+                <h2 id="signup-title">
+                    Start with one thing.
+                </h2>
+
+                <p class="auth-sub">
+                    A good routine begins with a first step.
+                </p>
+
+                <!-- ==================== SIGNUP FORM ==================== -->
+
+                <form
+                    method="post"
+                    class="form-stack"
+                    id="signup-form"
+                >
+
+                    {% csrf_token %}
+
+                    <!-- General Error Message -->
+
+                    {% if form.errors %}
+                        <div class="form-errors" role="alert">
+                            Please check the fields below and try again.
+                        </div>
+                    {% endif %}
+
+                    <!-- Non-field Errors -->
+
+                    {% if form.non_field_errors %}
+                        <div class="form-errors" role="alert">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Hidden Fields -->
+
+                    {% for hidden_field in form.hidden_fields %}
+
+                        {{ hidden_field }}
+
+                        {% for error in hidden_field.errors %}
+                            <small class="field-error" role="alert">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    {% endfor %}
+
+                    <!-- Visible Fields -->
+
+                    {% for field in form.visible_fields %}
+
+                        <div class="field-full">
+
+                            {% if field.field.widget.input_type == 'checkbox' %}
+
+                                <label
+                                    class="checkbox-label"
+                                    for="{{ field.id_for_label }}"
+                                >
+                                    {{ field }}
+                                    {{ field.label }}
+                                </label>
+
+                            {% else %}
+
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+                                        <span aria-hidden="true">*</span>
+                                    {% endif %}
+                                </label>
+
+                                {{ field }}
+
+                            {% endif %}
+
+                            <!-- Field Help Text -->
+
+                            {% if field.help_text %}
+                                <div class="help-text">
+                                    {{ field.help_text }}
+                                </div>
+                            {% endif %}
+
+                            <!-- Field Errors -->
+
+                            {% for error in field.errors %}
+                                <small class="field-error">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endfor %}
+
+                    <!-- Submit Button -->
+
+                    <button
+                        class="button primary wide"
+                        id="signup-submit"
+                        type="submit"
+                    >
+                        Create account
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </form>
+
+                <!-- Login Link -->
+
+                <p class="auth-footer">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Sign in</a>
+                </p>
+
+            </div>
+
+            <!-- Auth Footer -->
+
+            <p class="auth-note">
+                Small steps. Stronger habits.
+                <span aria-hidden="true">✳</span>
+            </p>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

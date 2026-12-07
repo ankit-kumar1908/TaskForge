@@ -1,0 +1,114 @@
+{% extends 'marketing/base.html' %}
+
+{% block title %}How it works · TaskForge{% endblock %}
+
+{% block marketing_content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="marketing-heading" aria-labelledby="how-it-works-title">
+
+    <span class="eyebrow">HOW IT WORKS</span>
+
+    <h1 id="how-it-works-title">
+        Simple steps to build<br>
+        <em>better habits.</em>
+    </h1>
+
+    <p>
+        TaskForge gives your goals a place in your everyday life.
+    </p>
+
+</section>
+
+
+<!-- ==================== STEPS GRID ==================== -->
+
+<section class="steps-grid" aria-label="How to get started with TaskForge">
+
+    <!-- Step 1: Create Account -->
+
+    <article class="step-card">
+
+        <b class="step-number">1</b>
+
+        <span class="step-icon" aria-hidden="true">♙</span>
+
+        <h2 class="step-title">Make your account</h2>
+
+        <p class="step-description">
+            Set up your personal space in a few moments.
+        </p>
+
+    </article>
+
+
+    <!-- Step 2: Choose Focus -->
+
+    <article class="step-card">
+
+        <b class="step-number">2</b>
+
+        <span class="step-icon" aria-hidden="true">◎</span>
+
+        <h2 class="step-title">Choose your focus</h2>
+
+        <p class="step-description">
+            Write a small daily task or start a challenge.
+        </p>
+
+    </article>
+
+
+    <!-- Step 3: Complete Daily Tasks -->
+
+    <article class="step-card">
+
+        <b class="step-number">3</b>
+
+        <span class="step-icon" aria-hidden="true">✓</span>
+
+        <h2 class="step-title">Show up today</h2>
+
+        <p class="step-description">
+            Mark today's tasks as complete and keep your momentum.
+        </p>
+
+    </article>
+
+
+    <!-- Step 4: Review Progress -->
+
+    <article class="step-card">
+
+        <b class="step-number">4</b>
+
+        <span class="step-icon" aria-hidden="true">↗</span>
+
+        <h2 class="step-title">Reflect and grow</h2>
+
+        <p class="step-description">
+            Use your calendar and progress page to see the change.
+        </p>
+
+    </article>
+
+</section>
+
+
+<!-- ==================== CALL TO ACTION ==================== -->
+
+<section class="marketing-cta" aria-labelledby="how-it-works-cta-title">
+
+    <h2 id="how-it-works-cta-title">
+        One small step is enough to begin.
+    </h2>
+
+    <a class="button primary" href="{% url 'signup' %}">
+        Create your account
+        <span aria-hidden="true">→</span>
+    </a>
+
+</section>
+
+{% endblock %}

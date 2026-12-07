@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ heading }} · TaskForge{% endblock %}
+
+{% block crumb %}
+    <a href="{% url 'tasks:daily' %}">Daily tasks</a>
+    <span aria-hidden="true">/</span>
+    {{ heading }}
+{% endblock %}
+
+{% block content %}
+
+<!-- ==================== PAGE HEADING ==================== -->
+
+<section class="page-heading">
+    <div>
+        <a class="back-link" href="{% url 'tasks:daily' %}">
+            <span aria-hidden="true">←</span>
+            Daily tasks
+        </a>
+
+        <div class="eyebrow">PLAN YOUR DAY</div>
+
+        <h1>
+            {{ heading }}<span class="heading-period">.</span>
+        </h1>
+
+        <p class="page-sub">
+            A clear next step makes all the difference.
+        </p>
+    </div>
+</section>
+
+<!-- ==================== FORM LAYOUT ==================== -->
+
+<div class="form-layout">
+
+    <!-- ==================== TASK FORM ==================== -->
+
+    <section
+        class="task-panel create-panel"
+        aria-labelledby="task-information-title"
+    >
+        <div class="panel-heading">
+            <div>
+                <h3 id="task-information-title">Task information</h3>
+                <span>Add the details that help you follow through.</span>
+            </div>
+        </div>
+
+        <form
+            method="post"
+            class="form-stack create-task-form"
+            id="task-form"
+        >
+            {% csrf_token %}
+
+            <!-- Non-field Errors -->
+
+            {% if form.non_field_errors %}
+                <div class="form-errors" role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- Hidden Fields -->
+
+            {% for field in form.hidden_fields %}
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <small class="field-error" role="alert">
+                        {{ error }}
+                    </small>
+                {% endfor %}
+            {% endfor %}
+
+            <!-- Task Title -->
+
+            <div class="field-full">
+                <label for="{{ form.title.id_for_label }}">
+                    Task title
+                    {% if form.title.field.required %}
+                        <b aria-hidden="true">*</b>
+                    {% endif %}
+                </label>
+
+                {{ form.title }}
+                {{ form.title.errors }}
+            </div>
+
+            <!-- Task Description -->
+
+            <div class="field-full">
+                <label for="{{ form.description.id_for_label }}">
+                    Description
+                </label>
+
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+            <!-- Category and Priority -->
+
+            <div class="field-grid">
+
+                <div>
+                    <label for="{{ form.category.id_for_label }}">
+                        Category
+                        {% if form.category.field.required %}
+                            <b aria-hidden="true">*</b>
+                        {% endif %}
+                    </label>
+
+                    {{ form.category }}
+                    {{ form.category.errors }}
+                </div>
+
+                <div>
+                    <label for="{{ form.priority.id_for_label }}">
+                        Priority
+                        {% if form.priority.field.required %}
+                            <b aria-hidden="true">*</b>
+                        {% endif %}
+                    </label>
+
+                    {{ form.priority }}
+                    {{ form.priority.errors }}
+                </div>
+
+            </div>
+
+            <!-- Time Estimation and Schedule -->
+
+            <div class="field-grid">
+
+                <div>
+                    <label for="{{ form.estimated_minutes.id_for_label }}">
+                        Estimated time (minutes)
+                    </label>
+
+                    {{ form.estimated_minutes }}
+                    {{ form.estimated_minutes.errors }}
+                </div>
+
+                <div>
+                    <label for="{{ form.task_time.id_for_label }}">
+                        Time of day
+                    </label>
+
+                    {{ form.task_time }}
+                    {{ form.task_time.errors }}
+                </div>
+
+            </div>
+
+            <!-- Task Date -->
+
+            <div class="field-full">
+                <label for="{{ form.task_date.id_for_label }}">
+                    Task date
+                    {% if form.task_date.field.required %}
+                        <b aria-hidden="true">*</b>
+                    {% endif %}
+                </label>
+
+                {{ form.task_date }}
+                {{ form.task_date.errors }}
+            </div>
+
+            <!-- Form Actions -->
+
+            <div class="form-actions">
+
+                <a class="button secondary" href="{% url 'tasks:daily' %}">
+                    Cancel
+                </a>
+
+                <button
+                    class="button primary"
+                    id="task-form-submit"
+                    type="submit"
+                >
+                    {% if task %}
+                        Save changes
+                    {% else %}
+                        Create task
+                    {% endif %}
+
+                    <span aria-hidden="true">→</span>
+                </button>
+
+            </div>
+
+        </form>
+    </section>
+
+    <!-- ==================== TASK SIDEBAR ==================== -->
+
+    <aside class="create-aside" aria-label="Task planning tips">
+
+        <!-- Planning Tips -->
+
+        <article class="task-panel tips-panel">
+            <h3>Make it achievable</h3>
+
+            <ul>
+                <li>Be clear about what done looks like.</li>
+                <li>Break big goals into smaller steps.</li>
+                <li>Choose a realistic time estimate.</li>
+                <li>Focus on one thing at a time.</li>
+            </ul>
+        </article>
+
+        <!-- Motivational Note -->
+
+        <article class="task-panel preview-panel">
+            <span class="eyebrow">A NOTE TO YOURSELF</span>
+
+            <p>
+                Progress comes from showing up,
+                one small task at a time.
+            </p>
+
+            <span class="brand-mark" aria-hidden="true">✳</span>
+        </article>
+
+    </aside>
+
+</div>
+
+{% endblock %}
