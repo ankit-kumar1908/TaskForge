@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # TaskForge
 
 A server-rendered productivity app built with Django and PostgreSQL. It includes public product pages, TaskForge-managed accounts, date-based personal tasks, daily-plan and recurring challenges, participant enrollment, challenge completion history, a calendar, progress, profile, and settings screens.
@@ -38,3 +39,6 @@ To add the public, joinable challenge catalog, run `py manage.py seed_challenge_
 Public pages include Open Graph and Twitter Card metadata for shared-link previews. The share thumbnail is `static/images/taskforge-share.png` (1200 × 630). Link previews only work when the app URL and static image are publicly reachable over HTTPS; local `127.0.0.1` links cannot be fetched by recipients or preview crawlers.
 
 TaskForge sign-in uses its own `tasks_useraccount` table, parameterized SQL credential lookup, a Python password verifier, and a TaskForge session key. It does not use Django's `User`, `LoginView`, `login()`, or `login_required()` for app accounts. Migration `0004_custom_accounts` copies existing `auth_user` rows while preserving IDs so existing task and challenge foreign keys stay attached; legacy PBKDF2 hashes upgrade to scrypt after a successful sign-in. Django Admin retains its separate staff login.
+=======
+# TaskForge
+>>>>>>> 919dde4b9d172a1dda82f51e0657524aabd40bae
