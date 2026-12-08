@@ -1,4 +1,4 @@
-(() => {
+so(() => {
     const storageKey = "taskforge-theme";
     const body = document.body;
 
